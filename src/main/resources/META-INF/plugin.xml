@@ -1,0 +1,48 @@
+<idea-plugin url="https://github.com/JuanTorchia/gmm-traefik-jetbrains">
+    <id>net.gmmhub.traefik</id>
+    <name>Traefik Config (GMM)</name>
+    <vendor email="me@juanchi.dev" url="https://gmmhub.net/">GMM Software Solutions</vendor>
+
+    <description><![CDATA[
+    Traefik Proxy configuration intelligence backed by the same language server as Traefik Config (GMM) for VS Code.
+    <br/><br/>
+    <ul>
+      <li>Static <code>traefik.yml</code>, <code>traefik.yaml</code> and <code>traefik.toml</code>.</li>
+      <li>Dynamic file-provider HTTP, TCP and UDP routers, services, middlewares and TLS.</li>
+      <li>Case-insensitive Docker, Compose and Swarm <code>traefik.*</code> labels.</li>
+      <li>Focused Traefik Kubernetes CRD support.</li>
+      <li>Traefik 2.11 and 3.8 completion, official-reference hover, diagnostics and outline.</li>
+      <li>Relationship and v2/v3 rule syntax checks, conservative TLS/security lint, certificate insights and CertView integration.</li>
+    </ul>
+    The plugin never claims unrelated YAML: it starts only for Traefik-named files, Compose files containing
+    <code>traefik.*</code>, recognizable file-provider documents and Traefik CRDs.
+    <br/><br/>
+    <b>Requirement:</b> Node.js 24 or newer runs the bundled language server. No Traefik, Docker or kubectl executable is invoked.
+    ]]></description>
+
+    <change-notes><![CDATA[
+    <b>0.1.0</b> - first private MVP: Traefik 2.11/3.8 validation, completion, hover, outline, lint and certificate insights.
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lsp</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <platform.lsp.integrationProvider implementation="net.gmmhub.traefik.TraefikLspIntegrationProvider"/>
+        <projectConfigurable parentId="language"
+                             instance="net.gmmhub.traefik.TraefikConfigurable"
+                             id="net.gmmhub.traefik.settings"
+                             displayName="Traefik Config"/>
+        <notificationGroup id="Traefik Config (GMM)" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="net.gmmhub.traefik.Tools" text="Traefik Config" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="net.gmmhub.traefik.SelectVersion" class="net.gmmhub.traefik.TraefikSelectVersionAction"
+                    text="Select Traefik Version…" description="Choose the Traefik reference catalog for this project"/>
+            <action id="net.gmmhub.traefik.RestartServer" class="net.gmmhub.traefik.TraefikRestartServerAction"
+                    text="Restart Traefik Language Server" description="Restart the bundled language server"/>
+        </group>
+    </actions>
+</idea-plugin>
