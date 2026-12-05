@@ -1,0 +1,7 @@
+services:
+  demo:
+    image: traefik/whoami
+    labels:
+      - traefik.http.routers.demo.rule=Host(`demo.example.com`)
+      - traefik.http.routers.demo.service=demo
+      - traefik.http.services.demo.loadbalancer.server.port=80
