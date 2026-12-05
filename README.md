@@ -1,5 +1,7 @@
 # Traefik Config (GMM) for JetBrains IDEs
 
+[![JetBrains Marketplace](https://img.shields.io/jetbrains/plugin/v/37070?label=JetBrains%20Marketplace&logo=jetbrains)](https://plugins.jetbrains.com/plugin/37070-traefik-config-gmm-)
+[![Downloads](https://img.shields.io/jetbrains/plugin/d/37070?label=Downloads)](https://plugins.jetbrains.com/plugin/37070-traefik-config-gmm-)
 [![Build](https://github.com/JuanTorchia/gmm-traefik-jetbrains/actions/workflows/build.yml/badge.svg)](https://github.com/JuanTorchia/gmm-traefik-jetbrains/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -38,6 +40,11 @@ Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part o
 
 Ordinary YAML is never claimed. The language server starts only for Traefik-named files, Compose files containing
 `traefik.*`, recognizable file-provider configuration and Traefik CRDs.
+
+## Install
+
+From the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37070-traefik-config-gmm-): **Settings → Plugins →
+Marketplace**, search for **Traefik Config (GMM)**.
 
 ## Requirements
 
