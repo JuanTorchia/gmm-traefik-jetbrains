@@ -45,7 +45,7 @@ java {
     }
 }
 
-// The private gmm-traefik-vscode 0.1.0 repository is the source of this pinned build artifact.
+// The gmm-traefik-vscode 0.1.0 repository is the source of this pinned build artifact.
 // It lives in this repository so CI and plugin users never need credentials for the source repository.
 val traefikServerVersion = providers.gradleProperty("traefikServerVersion").get()
 val traefikServerSha256 = providers.gradleProperty("traefikServerSha256").get()
