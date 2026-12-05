@@ -1,7 +1,20 @@
 services:
-  demo:
+  traefik:
+    image: traefik:v3.8
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./dynamic:/etc/traefik/dynamic:ro
+
+  whoami:
     image: traefik/whoami
     labels:
-      - traefik.http.routers.demo.rule=Host(`demo.example.com`)
-      - traefik.http.routers.demo.service=demo
-      - traefik.http.services.demo.loadbalancer.server.port=80
+      traefik.enable: "true"
+      traefik.http.routers.whoami.rule: Host(`whoami.example.test`)
+      traefik.http.routers.whoami.entrypoints: websecure
+      traefik.http.routers.whoami.tls.certresolver: letsencrypt
+      traefik.http.routers.whoami.service: whoami
+      traefik.http.services.whoami.loadbalancer.server.port: "80"

@@ -4,24 +4,47 @@
     <vendor email="me@juanchi.dev" url="https://gmmhub.net/">GMM Software Solutions</vendor>
 
     <description><![CDATA[
-    Traefik Proxy configuration intelligence backed by the same language server as Traefik Config (GMM) for VS Code.
+    Traefik Proxy configuration support with a real language server, free. Completion, official-reference hover,
+    diagnostics and structure for Traefik 2.11 and 3.8 static configuration, file-provider routing,
+    Docker/Compose/Swarm labels and Traefik Kubernetes CRDs.
     <br/><br/>
+    Features:
     <ul>
-      <li>Static <code>traefik.yml</code>, <code>traefik.yaml</code> and <code>traefik.toml</code>.</li>
-      <li>Dynamic file-provider HTTP, TCP and UDP routers, services, middlewares and TLS.</li>
-      <li>Case-insensitive Docker, Compose and Swarm <code>traefik.*</code> labels.</li>
-      <li>Focused Traefik Kubernetes CRD support.</li>
-      <li>Traefik 2.11 and 3.8 completion, official-reference hover, diagnostics and outline.</li>
-      <li>Relationship and v2/v3 rule syntax checks, conservative TLS/security lint, certificate insights and CertView integration.</li>
+      <li>Static <code>traefik.yml</code>, <code>traefik.yaml</code> and <code>traefik.toml</code>, and dynamic
+          file-provider YAML and TOML: HTTP, TCP and UDP routers, services, middlewares and TLS.</li>
+      <li>Case-insensitive <code>traefik.*</code> Docker, Compose and Swarm labels, in list and map syntax.</li>
+      <li>Focused <code>IngressRoute</code>, <code>Middleware</code>, TCP and UDP CRD validation and structure.</li>
+      <li>Unknown and wrong-version keys, router rule syntax with v2/v3 matcher differences, routers without rule or
+          service, duplicate routers, and undefined services, middlewares, entryPoints and certificate resolvers
+          across the project.</li>
+      <li>Conservative security lint (dashboard/API on the insecure entryPoint, dashboard without authentication,
+          HTTP without HTTPS redirect) and TLS lint (TLS 1.0/1.1, weak ciphers, <code>insecureSkipVerify</code>).</li>
+      <li>Certificate hover and diagnostics for file-provider certificates: expiry and key mismatch. Private keys are
+          never shown. With <a href="https://plugins.jetbrains.com/plugin/30727-x-509-certificate-viewer">CertView
+          X.509</a> installed, <i>Open in CertView</i> appears above certificate references.</li>
+      <li>Per-project Traefik version with <i>Tools | Traefik Config | Select Traefik Version</i>, plus
+          <i>Restart Traefik Language Server</i>.</li>
     </ul>
     The plugin never claims unrelated YAML: it starts only for Traefik-named files, Compose files containing
     <code>traefik.*</code>, recognizable file-provider documents and Traefik CRDs.
     <br/><br/>
-    <b>Requirement:</b> Node.js 24 or newer runs the bundled language server. No Traefik, Docker or kubectl executable is invoked.
+    Powered by the same language server as Traefik Config (GMM) for VS Code, version 0.1.0.
+    <br/><br/>
+    <b>Requirements:</b> Node.js 24 or newer runs the bundled language server. The plugin uses <code>node</code>
+    from PATH or the executable set in <i>Settings | Languages &amp; Frameworks | Traefik Config</i>. No Traefik,
+    Docker or kubectl executable is invoked.
+    <br/><br/>
+    Product page:
+    <a href="https://gmmhub.net/products/traefik-jetbrains?utm_source=jetbrains-marketplace&amp;utm_medium=listing&amp;utm_campaign=listing-links-202612&amp;utm_content=traefik-jetbrains-product">gmmhub.net</a>
+    · Source and issues: <a href="https://github.com/JuanTorchia/gmm-traefik-jetbrains">GitHub</a>
+    <br/><br/>
+    Need help with Traefik in your team's workflow?
+    <a href="https://gmmhub.net/work-with-gmm?utm_source=jetbrains-marketplace&amp;utm_medium=listing&amp;utm_campaign=listing-links-202612&amp;utm_content=traefik-jetbrains-work">See how to work with GMM</a>.
     ]]></description>
 
     <change-notes><![CDATA[
-    <b>0.1.0</b> - first private MVP: Traefik 2.11/3.8 validation, completion, hover, outline, lint and certificate insights.
+    <b>0.1.0</b> - First release: Traefik 2.11/3.8 validation, completion, hover, structure, TLS and security lint,
+    certificate insights and CertView integration.
     ]]></change-notes>
 
     <depends>com.intellij.modules.platform</depends>
