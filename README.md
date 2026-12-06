@@ -9,7 +9,7 @@
 diagnostics and structure for Traefik 2.11 and 3.8 static configuration, file-provider routing,
 Docker/Compose/Swarm labels and Traefik Kubernetes CRDs.
 
-The plugin bundles the same 0.1.0 language server as the
+The plugin bundles the same 0.2.0 language server as the
 [Traefik Config (GMM) VS Code extension](https://github.com/JuanTorchia/gmm-traefik-vscode).
 
 Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part of
@@ -22,6 +22,8 @@ Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part o
   UDP routers, services, middlewares and TLS.
 - Case-insensitive Docker, Compose and Swarm `traefik.*` labels, in list and map syntax.
 - Focused Traefik Kubernetes CRD support.
+- Kubernetes Gateway API v1/v1beta1 completion, official-CRD hover and workspace validation for Gateways,
+  listeners, HTTP/gRPC/TLS routes, Services, ReferenceGrants, filters and TLS certificates.
 - Unknown and wrong-version keys, router rule syntax with v2/v3 matcher differences, routers without rule or
   service, duplicate routers, and undefined services, middlewares, entryPoints and certificate resolvers.
 - Conservative dashboard/API, authentication, redirect and TLS lint.
@@ -39,7 +41,7 @@ Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part o
 `demo/` reproduces these screenshots in `./gradlew runIde`.
 
 Ordinary YAML is never claimed. The language server starts only for Traefik-named files, Compose files containing
-`traefik.*`, recognizable file-provider configuration and Traefik CRDs.
+`traefik.*`, recognizable file-provider configuration, Traefik CRDs and Gateway API resources.
 
 ## Install
 
