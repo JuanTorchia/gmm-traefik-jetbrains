@@ -21,7 +21,7 @@ plugins {
 }
 
 group = "net.gmmhub"
-version = project.findProperty("pluginVersion")?.toString() ?: "0.1.0"
+version = project.findProperty("pluginVersion")?.toString() ?: "0.2.0"
 
 repositories {
     mavenCentral()
@@ -45,7 +45,7 @@ java {
     }
 }
 
-// The gmm-traefik-vscode 0.1.0 repository is the source of this pinned build artifact.
+// The pinned gmm-traefik-vscode release is the source of this build artifact.
 // It lives in this repository so CI and plugin users never need credentials for the source repository.
 val traefikServerVersion = providers.gradleProperty("traefikServerVersion").get()
 val traefikServerSha256 = providers.gradleProperty("traefikServerSha256").get()
