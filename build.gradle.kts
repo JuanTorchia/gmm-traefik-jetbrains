@@ -34,6 +34,7 @@ dependencies {
     intellijPlatform {
         intellijIdea("2026.1.4")
         testFramework(TestFrameworkType.Platform)
+        pluginVerifier()
     }
 
     testImplementation("junit:junit:4.13.2")
