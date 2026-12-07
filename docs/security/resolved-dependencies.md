@@ -33,8 +33,8 @@ This change adds verification only. It does not modify product dependencies,
 IDE compatibility or publish a Marketplace version. Reverting removes the scan.
 
 The pinned JavaScript server, source commit and SHA live in gradle.properties. This Maven scan does not cover its
-bundled npm dependencies; the 0.1.0 source and server production lockfiles were also checked with `npm audit` on
-2026-12-05 and reported zero advisories.
+bundled npm dependencies; the 0.2.1 source and server production lockfiles were also checked with `npm audit` on
+2026-12-07 and reported zero advisories.
 
 
 Actual plugin ZIPs and a per-JAR SHA-256/Maven-metadata inventory are retained

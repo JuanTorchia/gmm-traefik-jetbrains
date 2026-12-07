@@ -30,7 +30,7 @@
     The plugin never claims unrelated YAML: it starts only for Traefik-named files, Compose files containing
     <code>traefik.*</code>, recognizable file-provider documents, Traefik CRDs and Gateway API resources.
     <br/><br/>
-    Powered by the same language server as Traefik Config (GMM) for VS Code, version 0.2.0.
+    Powered by the same language server as Traefik Config (GMM) for VS Code, version 0.2.1.
     <br/><br/>
     <b>Requirements:</b> Node.js 24 or newer runs the bundled language server. The plugin uses <code>node</code>
     from PATH or the executable set in <i>Settings | Languages &amp; Frameworks | Traefik Config</i>. No Traefik,
@@ -47,8 +47,9 @@
     <change-notes><![CDATA[
     <b>0.2.0</b>
     <ul>
-      <li>Bundles Traefik Config language server 0.2.0.</li>
-      <li>Adds Kubernetes Gateway API completion, official-CRD hover and workspace semantic diagnostics.</li>
+      <li>Adds Kubernetes Gateway API v1/v1beta1 completion and official-CRD hover.</li>
+      <li>Validates Gateway, listener, route, Service, ReferenceGrant, filter and TLS relationships across the workspace.</li>
+      <li>Bundles the security-hardened Traefik Config language server 0.2.1.</li>
     </ul>
     ]]></change-notes>
 
