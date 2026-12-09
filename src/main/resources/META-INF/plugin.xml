@@ -1,7 +1,8 @@
 <idea-plugin url="https://github.com/JuanTorchia/gmm-traefik-jetbrains">
     <id>net.gmmhub.traefik</id>
     <name>Traefik Config (GMM)</name>
-    <vendor email="me@juanchi.dev" url="https://gmmhub.net/">GMM Software Solutions</vendor>
+    <vendor email="me@juanchi.dev" url="https://gmmhub.net/products/traefik-jetbrains">GMM Software Solutions</vendor>
+    <category>Languages</category>
 
     <description><![CDATA[
     Traefik Proxy configuration support with a real language server, free. Completion, official-reference hover,
@@ -39,12 +40,20 @@
     Product page:
     <a href="https://gmmhub.net/products/traefik-jetbrains?utm_source=jetbrains-marketplace&amp;utm_medium=listing&amp;utm_campaign=listing-links-202612&amp;utm_content=traefik-jetbrains-product">gmmhub.net</a>
     · Source and issues: <a href="https://github.com/JuanTorchia/gmm-traefik-jetbrains">GitHub</a>
+    · Q&amp;A and support: <a href="https://github.com/JuanTorchia/gmm-traefik-jetbrains/discussions">Discussions</a>
     <br/><br/>
     Need help with Traefik in your team's workflow?
     <a href="https://gmmhub.net/work-with-gmm?utm_source=jetbrains-marketplace&amp;utm_medium=listing&amp;utm_campaign=listing-links-202612&amp;utm_content=traefik-jetbrains-work">See how to work with GMM</a>.
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.2.2</b>
+    <ul>
+      <li>Adds realistic, CI-verified examples for every major configuration workflow.</li>
+      <li>Adds multichannel installation, compatibility, settings and troubleshooting guidance.</li>
+      <li>Routes support questions to GitHub Discussions and expands contribution guidance.</li>
+    </ul>
+    <br/>
     <b>0.2.1</b>
     <ul>
       <li>Accepts valid multi-document Kubernetes resources and Go-templated file-provider configurations.</li>
