@@ -1,0 +1,71 @@
+name: Bug report
+description: Report a reproducible problem in the JetBrains plugin
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping improve Traefik Config (GMM). Remove secrets before attaching configuration.
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: 0.2.2
+    validations:
+      required: true
+  - type: input
+    id: ide-version
+    attributes:
+      label: JetBrains IDE and build
+      description: Copy the full IDE/build from Help → About.
+      placeholder: IntelliJ IDEA 2026.1.4, build 261.26222
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Ubuntu 24.04, macOS 15, Windows 11
+    validations:
+      required: true
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js executable and version
+      placeholder: /usr/bin/node, v22.21.0
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Configuration kind
+      options:
+        - Static configuration
+        - Dynamic file provider
+        - Docker / Compose / Swarm labels
+        - Traefik Kubernetes CRD
+        - Kubernetes Gateway API
+        - Certificates / CertView
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal sanitized configuration
+      description: Paste the smallest YAML, TOML, or Compose sample that reproduces the problem.
+      render: yaml
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and expected behavior
+      description: Explain what you did, what happened, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Optional. Use Traefik Config trace output only after removing secrets.

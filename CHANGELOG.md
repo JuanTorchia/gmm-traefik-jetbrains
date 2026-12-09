@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.2] - 2026-12-09
+
+- Add realistic, commented examples for static, dynamic, Compose, Traefik CRD, Gateway API and certificate workflows, verified against the bundled language server in CI.
+- Add multichannel installation, compatibility, configuration, troubleshooting and feature-to-example guidance.
+- Add structured issue forms and community contribution, security, conduct and support documentation.
+
 ## [0.2.1] - 2026-12-09
 
 - Bundle Traefik Config language server 0.2.2.

@@ -10,11 +10,32 @@ diagnostics and structure for Traefik 2.11 and 3.8 static configuration, file-pr
 Docker/Compose/Swarm labels and Traefik Kubernetes CRDs.
 
 The plugin bundles the same 0.2.2 language server as the
-[Traefik Config (GMM) VS Code extension](https://github.com/JuanTorchia/gmm-traefik-vscode).
+[Traefik Config (GMM) VS Code extension](https://marketplace.visualstudio.com/items?itemName=gmm.gmm-traefik-vscode).
 
 Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part of
 [GMM Software Solutions](https://gmmhub.net/). Product page:
 [gmmhub.net/products/traefik-jetbrains](https://gmmhub.net/products/traefik-jetbrains).
+
+## Install
+
+- [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37070-traefik-config-gmm-) — in the IDE, open **Settings → Plugins → Marketplace** and search for **Traefik Config (GMM)**.
+- [GMM Hub product page](https://gmmhub.net/products/traefik-jetbrains?utm_source=github&utm_medium=readme&utm_campaign=traefik-jetbrains).
+- VS Code sibling: [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=gmm.gmm-traefik-vscode) or [Open VSX](https://open-vsx.org/extension/gmm/gmm-traefik-vscode).
+
+Requires a JetBrains IDE based on **build 261.26222 or newer** (2026.1.4+) and Node.js **22 or newer** from PATH or the configured executable. IntelliJ IDEA and PyCharm are verified at the minimum and current platform lines; other IDEs with the platform LSP module are supported on the same build range.
+
+## Feature guide and examples
+
+| Feature | Try it in | Expected result |
+| --- | --- | --- |
+| Static diagnostics, hover and completion | [`examples/static/traefik.yml`](examples/static/traefik.yml) | Detects the intentionally exposed dashboard and explains official keys. |
+| Dynamic routers, references, structure and navigation | [`examples/dynamic/routes.yml`](examples/dynamic/routes.yml) | Lists router/service symbols and reports two unresolved references. |
+| Docker/Compose/Swarm labels | [`examples/compose/docker-compose.yml`](examples/compose/docker-compose.yml) | Completes and validates each `traefik.*` label segment. |
+| Traefik Kubernetes CRDs | [`examples/kubernetes/ingressroute.yml`](examples/kubernetes/ingressroute.yml) | Understands multi-document middleware and `IngressRoute` manifests. |
+| Kubernetes Gateway API | [`examples/gateway-api/gateway.yml`](examples/gateway-api/gateway.yml) | Provides schema completion and flags the missing TLS certificate reference. |
+| Certificate checks and CertView | [`examples/certificates/routes.yml`](examples/certificates/routes.yml) | Shows certificate metadata, safe key-mismatch diagnostics and CertView CodeLens. |
+
+See the [examples guide](examples/README.md). CI sends every file to the bundled language server and asserts its `# EXPECT:` diagnostics exactly.
 
 ## Features
 
@@ -43,18 +64,45 @@ Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part o
 Ordinary YAML is never claimed. The language server starts only for Traefik-named files, Compose files containing
 `traefik.*`, recognizable file-provider configuration, Traefik CRDs and Gateway API resources.
 
-## Install
+## Settings
 
-From the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37070-traefik-config-gmm-): **Settings → Plugins →
-Marketplace**, search for **Traefik Config (GMM)**.
+Open **Settings → Languages & Frameworks → Traefik Config**.
 
-## Requirements
+| Setting | Default | Scope | Description |
+| --- | --- | --- | --- |
+| Traefik version | `3.8` | Project | Select the 2.11 or 3.8 reference catalog; stored in `.idea/gmm-traefik.xml`. |
+| Node.js executable | `node` from PATH | Application | Select the Node.js 22+ executable used for the bundled server. |
+| Validate Traefik configuration | Enabled | Application | Enable syntax, catalog and reference diagnostics. |
+| Check TLS settings | Enabled | Application | Report obsolete protocols, weak ciphers and insecure verification. |
+| Report conservative security findings | Enabled | Application | Report exposed dashboard/API and missing HTTP→HTTPS protection. |
+| Inspect file certificates and keys | Enabled | Application | Enable expiry and key-pair diagnostics for project certificates. |
+| Warn days before expiry | `30` | Application | Choose the certificate expiry warning window. |
+| Complete Traefik keys and label segments | Enabled | Application | Enable schema-aware completion. |
+| Show Open in CertView | Enabled | Application | Add a CodeLens when the optional CertView X.509 plugin is installed. |
 
-- A JetBrains IDE based on 2026.1.4 or newer.
-- Node.js 22 or newer from PATH, or selected in **Settings → Languages & Frameworks → Traefik Config**.
+## FAQ and troubleshooting
 
-The plugin does not execute Traefik, Docker or kubectl. Certificate inspection is restricted to project files by the
-server.
+### Why is an ordinary YAML file ignored?
+
+The plugin intentionally activates only for recognizable Traefik files, labels, CRDs and Gateway API resources so it does not compete with the IDE YAML support.
+
+### The language server does not start
+
+Run `node --version` and confirm Node.js 22+, or select its executable in settings. Then use **Tools → Traefik Config → Restart Traefik Language Server**. A project-specific warning reports an invalid executable without exposing configuration contents.
+
+### Why does a reference look unresolved?
+
+Open the project containing all related static, dynamic and deployment files. Provider-qualified built-ins are understood; resources that exist only in a remote provider cannot be indexed locally.
+
+### Why is certificate metadata missing?
+
+Certificate paths must resolve inside the project. Confirm the PEM exists, enable certificate inspection, and install [CertView X.509](https://plugins.jetbrains.com/plugin/30727-x-509-certificate-viewer) for the CodeLens hand-off.
+
+### Which IDE builds are supported?
+
+Build 261.26222+ is the compatibility contract. Plugin Verifier checks the minimum IntelliJ platform plus current IntelliJ IDEA and PyCharm builds on every change and release.
+
+The plugin does not execute Traefik, Docker or kubectl. Certificate inspection is restricted to project files by the server.
 
 ## Development
 
@@ -66,6 +114,8 @@ server.
 ```
 
 The plugin ZIP is written under `build/distributions`.
+
+See [CONTRIBUTING](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md), [Security Policy](SECURITY.md), [Support guide](SUPPORT.md), and [changelog](CHANGELOG.md). Questions belong in [GitHub Discussions](https://github.com/JuanTorchia/gmm-traefik-jetbrains/discussions).
 
 ### Bundled language server
 
