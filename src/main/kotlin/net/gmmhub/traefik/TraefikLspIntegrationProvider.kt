@@ -40,7 +40,7 @@ class TraefikLspIntegrationProvider : LspIntegrationProvider, PluginAware {
                 TraefikLspClientDescriptor(project, node.executable, TraefikPlugin.serverScript(plugin.pluginPath)),
             )
             is ExecutableLookup.ConfiguredPathInvalid -> notifyNodeUnavailable(project, "The configured Node.js executable <code>${node.path}</code> is not executable.")
-            ExecutableLookup.NotOnPath -> notifyNodeUnavailable(project, "Node.js 24 or newer was not found on PATH.")
+            ExecutableLookup.NotOnPath -> notifyNodeUnavailable(project, "Node.js 22 or newer was not found on PATH.")
         }
     }
 
