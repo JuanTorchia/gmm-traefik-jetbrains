@@ -36,7 +36,7 @@ class TraefikConfigurable(private val project: Project) : BoundConfigurable("Tra
                 textFieldWithBrowseButton(
                     FileChooserDescriptorFactory.createSingleFileNoJarsDescriptor().withTitle("Select Node.js Executable"),
                 ).bindText(settings::nodePath).align(AlignX.FILL)
-                    .comment("Leave empty to use <code>node</code> from PATH. Node.js 24+ runs the bundled language server.")
+                    .comment("Leave empty to use <code>node</code> from PATH. Node.js 22+ runs the bundled language server.")
             }
             row { checkBox("Validate Traefik configuration").bindSelected(settings::validationEnabled) }
             row { checkBox("Check TLS settings").bindSelected(settings::tlsLintEnabled) }

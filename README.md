@@ -9,7 +9,7 @@
 diagnostics and structure for Traefik 2.11 and 3.8 static configuration, file-provider routing,
 Docker/Compose/Swarm labels and Traefik Kubernetes CRDs.
 
-The plugin bundles the same 0.2.1 language server as the
+The plugin bundles the same 0.2.2 language server as the
 [Traefik Config (GMM) VS Code extension](https://github.com/JuanTorchia/gmm-traefik-vscode).
 
 Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part of
@@ -51,7 +51,7 @@ Marketplace**, search for **Traefik Config (GMM)**.
 ## Requirements
 
 - A JetBrains IDE based on 2026.1.4 or newer.
-- Node.js 24 or newer from PATH, or selected in **Settings → Languages & Frameworks → Traefik Config**.
+- Node.js 22 or newer from PATH, or selected in **Settings → Languages & Frameworks → Traefik Config**.
 
 The plugin does not execute Traefik, Docker or kubectl. Certificate inspection is restricted to project files by the
 server.

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.1] - 2026-12-09
+
+- Bundle Traefik Config language server 0.2.2.
+- Accept valid multi-document Kubernetes resources and Go-templated file-provider configurations.
+- Use the compatible non-blocking editor API across the supported IDE range.
+
 ## [0.2.0] - 2026-12-07
 
 - Add Kubernetes Gateway API v1/v1beta1 detection for `GatewayClass`, `Gateway`, `HTTPRoute`, `GRPCRoute`,
