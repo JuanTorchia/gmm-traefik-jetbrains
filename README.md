@@ -30,8 +30,8 @@ Requires a JetBrains IDE based on **build 261.26222 or newer** (2026.1.4+) and N
 | --- | --- | --- |
 | Static diagnostics, hover and completion | [`examples/static/traefik.yml`](examples/static/traefik.yml) | Detects the intentionally exposed dashboard and explains official keys. |
 | Dynamic routers, references, structure and navigation | [`examples/dynamic/routes.yml`](examples/dynamic/routes.yml) | Lists router/service symbols and reports two unresolved references. |
-| Docker/Compose/Swarm labels | [`examples/compose/docker-compose.yml`](examples/compose/docker-compose.yml) | Completes and validates each `traefik.*` label segment. |
-| Traefik Kubernetes CRDs | [`examples/kubernetes/ingressroute.yml`](examples/kubernetes/ingressroute.yml) | Understands multi-document middleware and `IngressRoute` manifests. |
+| Docker/Compose/Swarm labels | [`examples/compose/docker-compose.yml`](examples/compose/docker-compose.yml) | Completes and validates each `traefik.*` label segment, including middleware options. |
+| Traefik Kubernetes CRDs | [`examples/kubernetes/ingressroute.yml`](examples/kubernetes/ingressroute.yml) | Completes and validates `Middleware` fields in multi-document manifests. |
 | Kubernetes Gateway API | [`examples/gateway-api/gateway.yml`](examples/gateway-api/gateway.yml) | Provides schema completion and flags the missing TLS certificate reference. |
 | Certificate checks and CertView | [`examples/certificates/routes.yml`](examples/certificates/routes.yml) | Shows certificate metadata, safe key-mismatch diagnostics and CertView CodeLens. |
 
@@ -42,10 +42,12 @@ See the [examples guide](examples/README.md). CI sends every file to the bundled
 - Static `traefik.yml`, `traefik.yaml` and `traefik.toml`, and dynamic file-provider YAML and TOML: HTTP, TCP and
   UDP routers, services, middlewares and TLS.
 - Case-insensitive Docker, Compose and Swarm `traefik.*` labels, in list and map syntax.
-- Focused Traefik Kubernetes CRD support.
+- Traefik Kubernetes CRDs, with completion, hover and validation of `Middleware` and `MiddlewareTCP` fields from
+  the official CRD schemas.
 - Kubernetes Gateway API v1/v1beta1 completion, official-CRD hover and workspace validation for Gateways,
   listeners, HTTP/gRPC/TLS routes, Services, ReferenceGrants, filters and TLS certificates.
-- Unknown and wrong-version keys, router rule syntax with v2/v3 matcher differences, routers without rule or
+- Every Traefik 3.8 HTTP and TCP middleware option, generated from the official middleware reference pages.
+- Unknown and wrong-version keys (including middleware typos such as `basicAuth.userz`), router rule syntax with v2/v3 matcher differences, routers without rule or
   service, duplicate routers, and undefined services, middlewares, entryPoints and certificate resolvers.
 - Conservative dashboard/API, authentication, redirect and TLS lint.
 - File-certificate expiry/key-pair insights and optional CertView CodeLens
