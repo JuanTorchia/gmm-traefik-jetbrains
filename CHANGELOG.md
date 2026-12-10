@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.0] - 2026-12-10
+
+- Bundle Traefik Config language server 0.3.0.
+- Complete, document and validate every Traefik 3.8 HTTP and TCP middleware option in file-provider YAML/TOML and
+  Docker labels, generated from the official middleware reference (for example `basicAuth.userz` is now reported).
+- Cover options added in Traefik 3.7 and 3.8, such as `forwardAuth.maxResponseBodySize`, `retry.status`,
+  `buffering.disableRequestBuffer` and the `tap` middleware.
+- Add completion, hover and validation for `Middleware` and `MiddlewareTCP` CRD fields.
+
 ## [0.2.2] - 2026-12-09
 
 - Add realistic, commented examples for static, dynamic, Compose, Traefik CRD, Gateway API and certificate workflows, verified against the bundled language server in CI.
