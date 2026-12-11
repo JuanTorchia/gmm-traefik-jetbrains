@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.1] - 2026-12-11
+
+- Bundle Traefik Config language server 0.3.1.
+- Fail a weekly CI check when Open VSX has a newer `gmm-traefik-vscode` than the bundled server.
+
 ## [0.3.0] - 2026-12-10
 
 - Bundle Traefik Config language server 0.3.0.
