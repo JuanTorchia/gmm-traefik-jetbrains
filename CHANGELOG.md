@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2] - 2026-12-13
+
+- Bundle Traefik Config language server 0.3.2: service and middleware references resolve across file-provider
+  dynamic configuration files in the project, not only open editors, so a `directory` layout (`routers.yml`,
+  `services.yml`, `middlewares.yml`) no longer reports "is not defined in the workspace".
+- Run Plugin Verifier against the stable IntelliJ IDEA and PyCharm 2026.3.1 builds.
+
 ## [0.3.1] - 2026-12-11
 
 - Bundle Traefik Config language server 0.3.1.
