@@ -1,10 +1,12 @@
 <idea-plugin url="https://github.com/JuanTorchia/gmm-traefik-jetbrains">
     <id>net.gmmhub.traefik</id>
     <name>Traefik Config (GMM)</name>
-    <vendor email="me@juanchi.dev" url="https://gmmhub.net/products/traefik-jetbrains">GMM Software Solutions</vendor>
+    <vendor email="me@juanchi.dev" url="https://github.com/JuanTorchia/gmm-traefik-jetbrains">GMM Software Solutions</vendor>
     <category>Languages</category>
 
     <description><![CDATA[
+    <a href="https://github.com/JuanTorchia/gmm-traefik-jetbrains">Open source on GitHub</a>. If it helps you, a star helps others find it.
+    <br/><br/>
     Traefik Proxy configuration support with a real language server, free. Completion, official-reference hover,
     diagnostics and structure for Traefik 2.11 and 3.8 static configuration, file-provider routing,
     Docker/Compose/Swarm labels, Traefik Kubernetes CRDs and Kubernetes Gateway API resources.
@@ -49,6 +51,14 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.3.3</b>
+    <ul>
+      <li><i>Help | Traefik Config (GMM): Star on GitHub / Report Issue</i> opens the repository, the issue tracker or
+          GitHub Discussions.</li>
+      <li>An occasional notification asks for a Marketplace rating or a GitHub star: only after five days of use over
+          two weeks, never in the first session, at most twice, with <i>Later</i> and <i>Don't ask again</i>. No
+          telemetry or network calls.</li>
+    </ul>
     <b>0.3.2</b>
     <ul>
       <li>Resolves service and middleware references across file-provider dynamic configuration files in the
@@ -105,5 +115,11 @@
             <action id="net.gmmhub.traefik.RestartServer" class="net.gmmhub.traefik.TraefikRestartServerAction"
                     text="Restart Traefik Language Server" description="Restart the bundled language server"/>
         </group>
+        <action id="net.gmmhub.traefik.GitHubLinks" class="net.gmmhub.traefik.TraefikGitHubLinksAction"
+                text="Traefik Config (GMM): Star on GitHub / Report Issue…"
+                description="Star the Traefik Config (GMM) repository, report an issue or ask a question on GitHub"
+                icon="AllIcons.Vcs.Vendors.Github">
+            <add-to-group group-id="HelpMenu" anchor="last"/>
+        </action>
     </actions>
 </idea-plugin>

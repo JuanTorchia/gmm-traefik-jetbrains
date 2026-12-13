@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.3] - 2026-12-13
+
+- Add *Help | Traefik Config (GMM): Star on GitHub / Report Issue*, which opens the repository, the issue tracker or
+  GitHub Discussions.
+- Add an occasional notification that asks for a Marketplace rating or a GitHub star: only after five days of use over
+  two weeks, never in the first session, at most twice, with *Later* and *Don't ask again*. No telemetry or network
+  calls.
+- Point the Marketplace vendor link to the GitHub repository.
+
 ## [0.3.2] - 2026-12-13
 
 - Bundle Traefik Config language server 0.3.2: service and middleware references resolve across file-provider

@@ -4,6 +4,7 @@
 [![Downloads](https://img.shields.io/jetbrains/plugin/d/37070?label=Downloads)](https://plugins.jetbrains.com/plugin/37070-traefik-config-gmm-)
 [![Build](https://github.com/JuanTorchia/gmm-traefik-jetbrains/actions/workflows/build.yml/badge.svg)](https://github.com/JuanTorchia/gmm-traefik-jetbrains/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/JuanTorchia/gmm-traefik-jetbrains?style=social)](https://github.com/JuanTorchia/gmm-traefik-jetbrains)
 
 **Traefik Proxy configuration support with a real language server, free.** Completion, official-reference hover,
 diagnostics and structure for Traefik 2.11 and 3.8 static configuration, file-provider routing,
@@ -20,6 +21,7 @@ Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part o
 
 - [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37070-traefik-config-gmm-) — in the IDE, open **Settings → Plugins → Marketplace** and search for **Traefik Config (GMM)**.
 - [GMM Hub product page](https://gmmhub.net/products/traefik-jetbrains?utm_source=github&utm_medium=readme&utm_campaign=traefik-jetbrains).
+- Open source on [GitHub](https://github.com/JuanTorchia/gmm-traefik-jetbrains). If it helps you, a star helps others find it.
 - VS Code sibling: [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=gmm.gmm-traefik-vscode) or [Open VSX](https://open-vsx.org/extension/gmm/gmm-traefik-vscode).
 
 Requires a JetBrains IDE based on **build 261.26222 or newer** (2026.1.4+) and Node.js **22 or newer** from PATH or the configured executable. IntelliJ IDEA and PyCharm are verified at the minimum and current platform lines; other IDEs with the platform LSP module are supported on the same build range.

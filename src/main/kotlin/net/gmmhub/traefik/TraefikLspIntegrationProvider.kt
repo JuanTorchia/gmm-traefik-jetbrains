@@ -21,6 +21,7 @@ import com.intellij.platform.lsp.api.customization.LspCodeLensSupport
 import com.intellij.platform.lsp.api.customization.LspCommandsCustomizer
 import com.intellij.platform.lsp.api.customization.LspCommandsSupport
 import com.intellij.platform.lsp.api.customization.LspCustomization
+import net.gmmhub.traefik.rating.RatingPrompt
 import org.eclipse.lsp4j.CodeLens
 import org.eclipse.lsp4j.Command
 import org.eclipse.lsp4j.ConfigurationItem
@@ -36,9 +37,12 @@ class TraefikLspIntegrationProvider : LspIntegrationProvider, PluginAware {
     override fun fileOpened(project: Project, file: VirtualFile, clientStarter: LspIntegrationProvider.LspClientStarter) {
         if (!TraefikFiles.isTraefikConfig(file)) return
         when (val node = TraefikExecutables.resolve("node", TraefikSettings.getInstance().nodePath)) {
-            is ExecutableLookup.Found -> clientStarter.ensureClientStarted(
-                TraefikLspClientDescriptor(project, node.executable, TraefikPlugin.serverScript(plugin.pluginPath)),
-            )
+            is ExecutableLookup.Found -> {
+                clientStarter.ensureClientStarted(
+                    TraefikLspClientDescriptor(project, node.executable, TraefikPlugin.serverScript(plugin.pluginPath)),
+                )
+                RatingPrompt.getInstance().onSuccessfulUse(project)
+            }
             is ExecutableLookup.ConfiguredPathInvalid -> notifyNodeUnavailable(project, "The configured Node.js executable <code>${node.path}</code> is not executable.")
             ExecutableLookup.NotOnPath -> notifyNodeUnavailable(project, "Node.js 22 or newer was not found on PATH.")
         }
