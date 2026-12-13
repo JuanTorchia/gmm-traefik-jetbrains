@@ -9,6 +9,13 @@ entryPoints:
     address: ":80"
   websecure:
     address: ":443"
+    http:
+      tls:
+        certResolver: letsencrypt
+        domains:
+          - main: example.com
+            sans:
+              - "*.example.com"
 
 certificatesResolvers:
   letsencrypt:

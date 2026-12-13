@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.4] - 2026-12-13
+
+- Bundle Traefik Config language server 0.4.1, validated against the official Traefik 3.8 `docker-labels.yml` and
+  static and dynamic `file.yaml` references:
+  - no false "Unknown Traefik label" on `traefik.http.routers.<name>.tls.domains[0].main` and `.sans`;
+  - no false "belongs to Traefik 2.11" on `entryPoints.<name>.http.tls.domains[].main`/`sans` and
+    `providers.plugin.<name>` settings;
+  - accept the Traefik 3.8 labels `loadbalancer.strategy`, `server.preservepath` and
+    `passiveHealthCheck.failureWindow`/`maxFailedAttempts`.
+- Cover wildcard certificate domains in the static and Compose examples checked in CI.
+
 ## [0.3.3] - 2026-12-13
 
 - Add *Help | Traefik Config (GMM): Star on GitHub / Report Issue*, which opens the repository, the issue tracker or
