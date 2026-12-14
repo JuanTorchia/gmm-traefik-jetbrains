@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.5] - 2026-12-14
+
+- Bundle Traefik Config language server 0.4.2.
+- Report an error when both `providers.kubernetesGateway.gatewayClass` and `labelSelector` are non-empty in Traefik 3.8 YAML or TOML. Warn about a deprecated selector used alone and explain how to select a GatewayClass by name. Traefik 2.11 validation is unchanged.
+
 ## [0.3.4] - 2026-12-13
 
 - Bundle Traefik Config language server 0.4.1, validated against the official Traefik 3.8 `docker-labels.yml` and

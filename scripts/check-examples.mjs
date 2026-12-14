@@ -6,6 +6,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const examples = path.join(root, 'examples');
 const serverFile = path.join(root, 'src/main/language-server/server.js');
+const gatewayExpected211 = new Map([
+  ['gateway-provider/traefik.yml', ['traefik-wrong-version']],
+  ['gateway-provider/traefik.toml', []],
+]);
+let version = '3.8';
 const files = [
   'static/traefik.yml',
   'dynamic/routes.yml',
@@ -13,6 +18,7 @@ const files = [
   'kubernetes/ingressroute.yml',
   'gateway-api/gateway.yml',
   'certificates/routes.yml',
+  ...gatewayExpected211.keys(),
 ];
 
 const child = spawn(process.execPath, [serverFile, '--stdio'], { stdio: ['pipe', 'pipe', 'pipe'] });
@@ -57,7 +63,7 @@ function respond(id, result) {
 function handle(message) {
   if (message.method === 'workspace/configuration' && message.id !== undefined) {
     const config = {
-      version: '3.8',
+      version,
       validate: { enable: true },
       completion: { enable: true },
       tls: { lint: { enable: true } },
@@ -116,6 +122,15 @@ function expected(text) {
     .sort();
 }
 
+async function checkDiagnostics(relative, wanted) {
+  const uri = pathToFileURL(path.join(examples, relative)).href;
+  const actual = (await waitForDiagnostics(uri)).map((item) => String(item.code)).sort();
+  if (JSON.stringify(actual) !== JSON.stringify(wanted)) {
+    throw new Error(`${relative} (${version}): expected ${JSON.stringify(wanted)}, got ${JSON.stringify(actual)}`);
+  }
+  console.log(`Checked ${relative} (${version}): ${actual.length ? actual.join(', ') : 'no diagnostics'}`);
+}
+
 try {
   const rootUri = pathToFileURL(`${examples}${path.sep}`).href;
   await request('initialize', {
@@ -130,16 +145,22 @@ try {
     const file = path.join(examples, relative);
     const uri = pathToFileURL(file).href;
     const text = fs.readFileSync(file, 'utf8');
-    notify('textDocument/didOpen', { textDocument: { uri, languageId: 'yaml', version: 1, text } });
-    const actual = (await waitForDiagnostics(uri)).map((item) => String(item.code)).sort();
-    const wanted = expected(text);
-    if (JSON.stringify(actual) !== JSON.stringify(wanted)) {
-      throw new Error(`${relative}: expected ${JSON.stringify(wanted)}, got ${JSON.stringify(actual)}`);
+    const languageId = relative.endsWith('.toml') ? 'toml' : 'yaml';
+    notify('textDocument/didOpen', { textDocument: { uri, languageId, version: 1, text } });
+    await checkDiagnostics(relative, expected(text));
+    if (!gatewayExpected211.has(relative)) {
+      notify('textDocument/didClose', { textDocument: { uri } });
+      diagnostics.delete(uri);
     }
-    notify('textDocument/didClose', { textDocument: { uri } });
-    diagnostics.delete(uri);
-    console.log(`Checked ${relative}: ${actual.length ? actual.join(', ') : 'no diagnostics'}`);
   }
+
+  // Drain the open notifications before switching both provider examples to 2.11.
+  const lastUri = pathToFileURL(path.join(examples, files.at(-1))).href;
+  await request('textDocument/documentSymbol', { textDocument: { uri: lastUri } });
+  diagnostics.clear();
+  version = '2.11';
+  notify('workspace/didChangeConfiguration', { settings: {} });
+  for (const [relative, wanted] of gatewayExpected211) await checkDiagnostics(relative, wanted);
 
   await request('shutdown', null);
   notify('exit');
