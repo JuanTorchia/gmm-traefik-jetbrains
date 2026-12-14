@@ -10,7 +10,7 @@
 diagnostics and structure for Traefik 2.11 and 3.8 static configuration, file-provider routing,
 Docker/Compose/Swarm labels and Traefik Kubernetes CRDs.
 
-The plugin bundles the same 0.2.2 language server as the
+The plugin bundles the same 0.4.2 language server as the
 [Traefik Config (GMM) VS Code extension](https://marketplace.visualstudio.com/items?itemName=gmm.gmm-traefik-vscode).
 
 Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part of
@@ -31,6 +31,7 @@ Requires a JetBrains IDE based on **build 261.26222 or newer** (2026.1.4+) and N
 | Feature | Try it in | Expected result |
 | --- | --- | --- |
 | Static diagnostics, hover and completion | [`examples/static/traefik.yml`](examples/static/traefik.yml) | Detects the intentionally exposed dashboard and explains official keys. |
+| Kubernetes Gateway provider | [YAML](examples/gateway-provider/traefik.yml) · [TOML](examples/gateway-provider/traefik.toml) | Traefik 3.8 flags conflicting `gatewayClass` and `labelSelector` values and warns about legacy selectors. |
 | Dynamic routers, references, structure and navigation | [`examples/dynamic/routes.yml`](examples/dynamic/routes.yml) | Lists router/service symbols and reports two unresolved references. |
 | Docker/Compose/Swarm labels | [`examples/compose/docker-compose.yml`](examples/compose/docker-compose.yml) | Completes and validates each `traefik.*` label segment, including middleware options. |
 | Traefik Kubernetes CRDs | [`examples/kubernetes/ingressroute.yml`](examples/kubernetes/ingressroute.yml) | Completes and validates `Middleware` fields in multi-document manifests. |

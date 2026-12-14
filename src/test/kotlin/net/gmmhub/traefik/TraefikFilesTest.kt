@@ -24,6 +24,14 @@ class TraefikFilesTest : BasePlatformTestCase() {
         assertFalse(TraefikFiles.isTraefikConfig(localFile("deployment.yml", "apiVersion: apps/v1\nkind: Deployment\n")))
     }
 
+    fun `test opens Kubernetes Gateway provider configurations in YAML and TOML`() {
+        val yaml = "providers:\n  kubernetesGateway:\n    labelSelector: app=web\n    gatewayClass: prod\n"
+        val toml = "[providers.kubernetesGateway]\nlabelSelector = \"app=web\"\n"
+        assertTrue(TraefikFiles.isTraefikConfig(localFile("traefik.yml", yaml)))
+        assertTrue(TraefikFiles.isTraefikConfig(localFile("traefik.toml", toml)))
+        assertFalse(TraefikFiles.isTraefikConfig(localFile("unrelated.toml", toml)))
+    }
+
     private fun localFile(name: String, text: String) = File(root, name).also { it.writeText(text) }.let {
         LocalFileSystem.getInstance().refreshAndFindFileByIoFile(it)!!
     }
