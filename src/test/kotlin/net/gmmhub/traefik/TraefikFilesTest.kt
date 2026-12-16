@@ -22,6 +22,9 @@ class TraefikFilesTest : BasePlatformTestCase() {
         assertTrue(TraefikFiles.isTraefikConfig(localFile("docker-compose.yml", "labels:\n  traefik.enable: true\n")))
         assertFalse(TraefikFiles.isTraefikConfig(localFile("compose.yml", "services:\n  app:\n    image: nginx\n")))
         assertFalse(TraefikFiles.isTraefikConfig(localFile("deployment.yml", "apiVersion: apps/v1\nkind: Deployment\n")))
+        assertTrue(TraefikFiles.isTraefikConfig(localFile("docker-stack.yml", "services:\n  web:\n    deploy:\n      labels:\n        - \"traefik.enable=true\"\n")))
+        assertTrue(TraefikFiles.isTraefikConfig(localFile("app.stack.yaml", "services:\n  web:\n    deploy:\n      labels:\n        traefik.enable: true\n")))
+        assertFalse(TraefikFiles.isTraefikConfig(localFile("stack.yml", "services:\n  web:\n    image: nginx\n")))
     }
 
     fun `test opens Kubernetes Gateway provider configurations in YAML and TOML`() {

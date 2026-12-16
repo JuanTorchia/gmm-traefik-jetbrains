@@ -6,6 +6,59 @@ import org.junit.Test
 
 class TraefikDetectionTest {
     @Test
+    fun `recognizes Gateway API comments quotes and document separators`() {
+        val variants = listOf(
+            "apiVersion: gateway.networking.k8s.io/v1\nkind: Gateway\n",
+            "apiVersion: gateway.networking.k8s.io/v1\nkind: Gateway # entry\n",
+            "apiVersion: gateway.networking.k8s.io/v1 # version\nkind: Gateway\n",
+            "apiVersion: gateway.networking.k8s.io/v1 # version\nkind: Gateway # entry\n",
+            "--- # document start\napiVersion: \"gateway.networking.k8s.io/v1\" # version\nkind: \"Gateway\" # entry\n... # document end\n",
+            "---\napiVersion: 'gateway.networking.k8s.io/v1' # version\nkind: 'HTTPRoute' # route\n",
+        )
+        variants.forEachIndexed { index, yaml -> assertTrue("variant $index", TraefikDetection.isTraefik("gateway.yml", yaml)) }
+    }
+
+    @Test
+    fun `does not claim Gateway lookalikes`() {
+        val controls = listOf(
+            "# apiVersion: gateway.networking.k8s.io/v1\n# kind: Gateway\n",
+            "apiVersion: gateway.example.io/v1\nkind: Gateway\n",
+            "apiVersion: \"gateway.networking.k8s.io/v1#preview\"\nkind: Gateway\n",
+            "apiVersion: gateway.networking.k8s.io/v1\nkind: \"Gateway#preview\"\n",
+            "apiVersion: gateway.networking.k8s.io/v1\nkind: Gateway#entry\n",
+            "apiVersion: gateway.networking.k8s.io/v1\n---\nkind: Gateway\n",
+        )
+        controls.forEachIndexed { index, yaml -> assertFalse("control $index", TraefikDetection.isTraefik("gateway.yml", yaml)) }
+    }
+
+    @Test
+    fun `recognizes Swarm stack files with Traefik labels and ignores non-Compose YAML`() {
+        val stack = "services:\n  web:\n    image: traefik/whoami\n    deploy:\n      labels:\n        - \"traefik.http.routers.web.rule=Host(`example.com`)\"\n"
+        listOf(
+            "docker-stack.yml",
+            "docker-stack.yaml",
+            "docker-stack.prod.yml",
+            "stack.yml",
+            "stack.yaml",
+            "stack-prod.yaml",
+            "app.stack.yml",
+            "app.stack.yaml",
+            "app.docker-stack.yml",
+            "app.docker-stack.yaml",
+        ).forEach { name ->
+            assertTrue(name, TraefikDetection.isTraefik(name, stack))
+        }
+        assertFalse(TraefikDetection.isTraefik("docker-stack.yml", "services:\n  web:\n    image: nginx\n"))
+        assertFalse(TraefikDetection.isTraefik("stack.yml", "resolver: lts-22.0\npackages:\n  - .\n"))
+        assertFalse(TraefikDetection.isTraefik("stack.yml", "domains:\n  - traefik.example.com\n"))
+        assertFalse(TraefikDetection.isTraefik("stack.yml", "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  labels:\n    traefik.example/role: proxy\n"))
+        assertTrue(TraefikDetection.isTraefik("stack.yml", "apiVersion: traefik.io/v1alpha1\nkind: IngressRoute\n"))
+        assertFalse(TraefikDetection.isTraefik("stackdriver.yml", stack))
+        assertTrue(TraefikDetection.isTraefik("transports.yml", "http:\n  serversTransports:\n    mtls:\n      serverName: backend.internal\n"))
+        assertTrue(TraefikDetection.isTraefik("transports.toml", "[http.serversTransports.mtls]\nserverName = \"backend.internal\"\n"))
+    }
+
+    @Test
     fun `recognizes only relevant Traefik content`() {
         assertTrue(TraefikDetection.isTraefik("traefik.yml", "api:\n  dashboard: true\n"))
         assertTrue(TraefikDetection.isTraefik("docker-compose.yml", "labels:\n  - TRAEFIK.HTTP.ROUTERS.app.rule=Host(`example.com`)\n"))
