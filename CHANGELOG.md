@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.6] - 2026-12-16
+
+- Bundle Traefik Config language server 0.4.3.
+- Parse Docker Compose labels containing `${VAR}` interpolation in keys and values, treating interpolated segments as wildcards while preserving unknown-key checks on static segments and truly missing static references.
+- Detect and validate Docker Swarm stack files (`docker-stack*.y(a)ml`, `stack*.y(a)ml`, `*.stack.y(a)ml`, `*.docker-stack.y(a)ml`) including `deploy.labels`, without claiming non-Compose YAML.
+- Add the Traefik 3.8 HTTP and TCP `serversTransports` catalog with completion, hover and unknown-key detection (including `peerCertSANs`), and warn when deprecated `peerCertURI` is used in Traefik 3.8.
+- Detect Kubernetes Gateway API YAML manifests when `apiVersion` or `kind` carries inline YAML comments or quotes, without matching across YAML document boundaries.
+
 ## [0.3.5] - 2026-12-14
 
 - Bundle Traefik Config language server 0.4.2.

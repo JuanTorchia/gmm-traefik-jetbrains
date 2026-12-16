@@ -5,7 +5,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const examples = path.join(root, 'examples');
-const serverFile = path.join(root, 'src/main/language-server/server.js');
+const serverFile = process.env.TRAEFIK_SERVER_FILE
+  ? path.resolve(process.env.TRAEFIK_SERVER_FILE)
+  : path.join(root, 'src/main/language-server/server.js');
 const gatewayExpected211 = new Map([
   ['gateway-provider/traefik.yml', ['traefik-wrong-version']],
   ['gateway-provider/traefik.toml', []],

@@ -35,7 +35,7 @@
     The plugin never claims unrelated YAML: it starts only for Traefik-named files, Compose files containing
     <code>traefik.*</code>, recognizable file-provider documents, Traefik CRDs and Gateway API resources.
     <br/><br/>
-    Powered by the same language server as Traefik Config (GMM) for VS Code, version 0.4.2.
+    Powered by the same language server as Traefik Config (GMM) for VS Code, version 0.4.3.
     <br/><br/>
     <b>Requirements:</b> Node.js 22 or newer runs the bundled language server. The plugin uses <code>node</code>
     from PATH or the executable set in <i>Settings | Languages &amp; Frameworks | Traefik Config</i>. No Traefik,
@@ -51,6 +51,19 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.3.6</b>
+    <ul>
+      <li>Parses Docker Compose labels with <code>${VAR}</code> interpolation in keys and values without false
+          undefined-reference diagnostics, while still catching typos in static segments.</li>
+      <li>Detects and validates Docker Swarm stack files (<code>docker-stack*.y(a)ml</code>,
+          <code>stack*.y(a)ml</code>, <code>*.stack.y(a)ml</code>, <code>*.docker-stack.y(a)ml</code>)
+          including <code>deploy.labels</code>, without claiming non-Compose YAML.</li>
+      <li>Adds the Traefik 3.8 HTTP and TCP <code>serversTransports</code> catalog (including
+          <code>peerCertSANs</code>) and warns when deprecated <code>peerCertURI</code> is used in Traefik 3.8.</li>
+      <li>Detects Kubernetes Gateway API YAML manifests when <code>apiVersion</code> or <code>kind</code> carries
+          inline comments or quotes, respecting YAML document boundaries (bundles Traefik Config language server
+          0.4.3).</li>
+    </ul>
     <b>0.3.5</b>
     <ul>
       <li>Traefik 3.8 YAML and TOML report an error when both <code>gatewayClass</code> and
