@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.7] - 2026-12-17
+
+- Bundle Traefik Config language server 0.4.4.
+- Report typos under the `tap`, `encodedCharacters` and `grpcWeb` middlewares as unknown keys instead of attributing them to Traefik 2.11, and warn that these middlewares are not available when targeting Traefik 2.11. Open-ended options now apply only to Traefik Hub middlewares and plugins.
+
 ## [0.3.6] - 2026-12-16
 
 - Bundle Traefik Config language server 0.4.3.
