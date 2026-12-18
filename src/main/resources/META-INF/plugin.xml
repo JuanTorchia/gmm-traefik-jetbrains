@@ -35,7 +35,7 @@
     The plugin never claims unrelated YAML: it starts only for Traefik-named files, Compose files containing
     <code>traefik.*</code>, recognizable file-provider documents, Traefik CRDs and Gateway API resources.
     <br/><br/>
-    Powered by the same language server as Traefik Config (GMM) for VS Code, version 0.4.4.
+    Powered by the same language server as Traefik Config (GMM) for VS Code, version 0.4.6.
     <br/><br/>
     <b>Requirements:</b> Node.js 22 or newer runs the bundled language server. The plugin uses <code>node</code>
     from PATH or the executable set in <i>Settings | Languages &amp; Frameworks | Traefik Config</i>. No Traefik,
@@ -51,6 +51,14 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.3.8</b>
+    <ul>
+      <li>Parses TOML configuration with a real TOML parser: arrays of tables such as
+          <code>[[http.services.s.loadBalancer.servers]]</code>, array values such as
+          <code>middlewares = ["a", "b"]</code> and multi-line arrays no longer produce false unknown-key,
+          undefined-reference or syntax diagnostics, and syntax errors point at their exact position (bundles
+          Traefik Config language server 0.4.6).</li>
+    </ul>
     <b>0.3.7</b>
     <ul>
       <li>Reports typos under the <code>tap</code>, <code>encodedCharacters</code> and <code>grpcWeb</code>

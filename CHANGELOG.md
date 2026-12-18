@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.8] - 2026-12-18
+
+- Bundle Traefik Config language server 0.4.6.
+- Parse TOML configuration with a real TOML parser: arrays of tables (`[[http.services.s.loadBalancer.servers]]`), array values (`middlewares = ["a", "b"]`) and multi-line arrays no longer produce false unknown-key, undefined-reference or syntax diagnostics. The official Traefik v3.8 `file.toml` references validate cleanly, and TOML syntax errors point at their exact position.
+
 ## [0.3.7] - 2026-12-17
 
 - Bundle Traefik Config language server 0.4.4.
