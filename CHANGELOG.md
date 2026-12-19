@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.9] - 2026-12-19
+
+- Bundle Traefik Config language server 0.4.7.
+- Accept `traefik.http.services.<name>.loadBalancer.servers[n].weight`, as shown in the Traefik load balancing service reference, instead of reporting it as an unknown label.
+
 ## [0.3.8] - 2026-12-18
 
 - Bundle Traefik Config language server 0.4.6.
