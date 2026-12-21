@@ -2,7 +2,7 @@
 
 ## [0.3.10] - 2026-12-20
 
-- Bundle Traefik Config language server 0.4.8.
+- Bundle Traefik Config language server 0.4.9.
 - Mask Helm and Go template actions across lines: multi-line `{{- /* ... */}}` comments, actions split over several lines and braces inside template strings no longer produce false YAML syntax errors in Traefik CRD templates.
 - Validate a `traefik.yml` or `traefik.yaml` that is really a Docker Compose or Swarm stack as Compose, checking its `traefik.*` labels instead of reporting every Compose key as an unknown static option.
 
