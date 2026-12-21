@@ -3,6 +3,8 @@
 [![JetBrains Marketplace](https://img.shields.io/jetbrains/plugin/v/37070?label=JetBrains%20Marketplace&logo=jetbrains)](https://plugins.jetbrains.com/plugin/37070-traefik-config-gmm-)
 [![Downloads](https://img.shields.io/jetbrains/plugin/d/37070?label=Downloads)](https://plugins.jetbrains.com/plugin/37070-traefik-config-gmm-)
 [![Build](https://github.com/JuanTorchia/gmm-traefik-jetbrains/actions/workflows/build.yml/badge.svg)](https://github.com/JuanTorchia/gmm-traefik-jetbrains/actions/workflows/build.yml)
+[![CodeQL](https://github.com/JuanTorchia/gmm-traefik-jetbrains/actions/workflows/codeql.yml/badge.svg)](https://github.com/JuanTorchia/gmm-traefik-jetbrains/actions/workflows/codeql.yml)
+[![Bundled server drift](https://github.com/JuanTorchia/gmm-traefik-jetbrains/actions/workflows/server-pin-check.yml/badge.svg)](https://github.com/JuanTorchia/gmm-traefik-jetbrains/actions/workflows/server-pin-check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/JuanTorchia/gmm-traefik-jetbrains?style=social)](https://github.com/JuanTorchia/gmm-traefik-jetbrains)
 
@@ -16,6 +18,21 @@ The plugin bundles the same 0.4.9 language server as the
 Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part of
 [GMM Software Solutions](https://gmmhub.net/). Product page:
 [gmmhub.net/products/traefik-jetbrains](https://gmmhub.net/products/traefik-jetbrains).
+
+## Release quality and cadence
+
+Changes accumulate on `main` under [Next release](CHANGELOG.md#next-release). Merging a change does not publish it.
+Stable releases are limited to at most one per week, scheduled for Monday. Before publication, the candidate must
+have green [build, tests and Plugin Verifier](.github/workflows/build.yml),
+[dependency security](.github/workflows/build.yml) and [CodeQL](.github/workflows/codeql.yml) evidence, plus a
+current green [Bundled server drift](.github/workflows/server-pin-check.yml) check. Only a disclosed CVE remediation
+or a critical crash fix may bypass the Monday schedule.
+
+The project does not have a JetBrains Marketplace EAP channel configured. See the
+[release policy](RELEASE_POLICY.md) for the full gate and supported commands,
+[GitHub Releases](https://github.com/JuanTorchia/gmm-traefik-jetbrains/releases) for published history,
+[CONTRIBUTING](CONTRIBUTING.md) for contributor checks, and [SECURITY](SECURITY.md) plus the
+[dependency-health record](docs/security/resolved-dependencies.md) for reporting and scan limits.
 
 ## Install
 
@@ -130,8 +147,9 @@ bundle, update all three pins, and run tests plus Plugin Verifier.
 
 ## Release
 
-Publishing a GitHub release `vX.Y.Z` runs `jetbrains-marketplace-release.yml`, which builds, verifies, signs and
-publishes the plugin from the `jetbrains-marketplace` environment and attaches the ZIP to the release.
+Follow [RELEASE_POLICY.md](RELEASE_POLICY.md). Creating a GitHub release runs
+[`jetbrains-marketplace-release.yml`](.github/workflows/jetbrains-marketplace-release.yml), so a pull request,
+merge or changelog entry does not publish a plugin version.
 
 ## Support
 
