@@ -10,7 +10,7 @@
 diagnostics and structure for Traefik 2.11 and 3.8 static configuration, file-provider routing,
 Docker/Compose/Swarm labels and Traefik Kubernetes CRDs.
 
-The plugin bundles the same 0.4.8 language server as the
+The plugin bundles the same 0.4.9 language server as the
 [Traefik Config (GMM) VS Code extension](https://marketplace.visualstudio.com/items?itemName=gmm.gmm-traefik-vscode).
 
 Built and maintained by [Juan Torchia](https://github.com/JuanTorchia) as part of

@@ -35,7 +35,7 @@
     The plugin never claims unrelated YAML: it starts only for Traefik-named files, Compose files containing
     <code>traefik.*</code>, recognizable file-provider documents, Traefik CRDs and Gateway API resources.
     <br/><br/>
-    Powered by the same language server as Traefik Config (GMM) for VS Code, version 0.4.8.
+    Powered by the same language server as Traefik Config (GMM) for VS Code, version 0.4.9.
     <br/><br/>
     <b>Requirements:</b> Node.js 22 or newer runs the bundled language server. The plugin uses <code>node</code>
     from PATH or the executable set in <i>Settings | Languages &amp; Frameworks | Traefik Config</i>. No Traefik,
@@ -58,7 +58,7 @@
           syntax errors in Traefik CRD templates.</li>
       <li>Validates a <code>traefik.yml</code> that is really a Docker Compose or Swarm stack as Compose, checking
           its <code>traefik.*</code> labels instead of reporting every Compose key as an unknown static option
-          (bundles Traefik Config language server 0.4.8).</li>
+          (bundles Traefik Config language server 0.4.9).</li>
     </ul>
     <b>0.3.9</b>
     <ul>
