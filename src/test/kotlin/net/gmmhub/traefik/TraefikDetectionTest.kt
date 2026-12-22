@@ -71,6 +71,37 @@ class TraefikDetectionTest {
     }
 
     @Test
+    fun `does not claim YAML that belongs to other tools`() {
+        val homeAssistant = "http:\n  use_x_forwarded_for: true\n  trusted_proxies:\n    - 127.0.0.1\n\ninput_select:\n  mode:\n    options:\n      - Home\n"
+        val nuclei = "id: panel\ninfo:\n  metadata:\n    services:\n      - admin\nhttp:\n  - method: GET\n    path:\n      - \"{{BaseURL}}/admin\"\n"
+        listOf(
+            homeAssistant,
+            nuclei,
+            "http:\n  client:\n    services:\n      a: 1\n",
+            "http:\n  port: 80\n---\n  routers:\n    a: 1\n",
+            "tls:\n  enabled: true\n  # options:\n",
+            "http:\n  options:\n    a: 1\n",
+            "http:\n  services: 5\n",
+        ).forEach { assertFalse(it, TraefikDetection.isTraefik("configuration.yaml", it)) }
+    }
+
+    @Test
+    fun `recognizes sections that hang from their root key`() {
+        listOf(
+            "http:\r\n  services:\r\n    a: {}\r\n",
+            "http: # comment\n    # comment\n  middlewares: # comment\n    a: {}\n",
+            "tcp:\n  routers:\n    a: {}\n",
+            "udp:\n  services:\n    a: {}\n",
+            "tls:\n  certificates:\n  - certFile: a.pem\n",
+            "tls:\n  options:\n    default: {}\n",
+            "tls:\n  stores:\n    default: {}\n",
+            "http:\n{{- if .Values.enabled }}\n  {{- /* note\nmore */}}\n  routers:\n    a: {}\n{{- end }}\n",
+            "\"http\":\n  'routers':\n    a: {}\n",
+            "http: { routers: { a: {} } }\n",
+        ).forEach { assertTrue(it, TraefikDetection.isTraefik("dynamic.yml", it)) }
+    }
+
+    @Test
     fun `limits candidate names to structured configuration`() {
         listOf("traefik.yml", "traefik.yaml", "traefik.toml", "docker-compose.prod.yml", "dynamic.yml").forEach {
             assertTrue(it, TraefikDetection.matchesByName(it))
