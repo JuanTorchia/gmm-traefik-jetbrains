@@ -5,11 +5,11 @@
     <category>Languages</category>
 
     <description><![CDATA[
-    <a href="https://github.com/JuanTorchia/gmm-traefik-jetbrains">Open source on GitHub</a>. If it helps you, a star helps others find it.
+    Traefik configuration support: completion, official-reference hover, diagnostics and structure for Traefik Proxy
+    2.11 and 3.8. Covers static configuration, file-provider routing, Docker/Compose/Swarm labels, Traefik Kubernetes
+    CRDs and Kubernetes Gateway API resources. Free, with a bundled language server.
     <br/><br/>
-    Traefik Proxy configuration support with a real language server, free. Completion, official-reference hover,
-    diagnostics and structure for Traefik 2.11 and 3.8 static configuration, file-provider routing,
-    Docker/Compose/Swarm labels, Traefik Kubernetes CRDs and Kubernetes Gateway API resources.
+    <a href="https://github.com/JuanTorchia/gmm-traefik-jetbrains">Open source on GitHub</a>. If it helps you, a star helps others find it.
     <br/><br/>
     Features:
     <ul>
