@@ -1,0 +1,41 @@
+# Multi-layer routing (Traefik 3.6+): the parent router has no service, its child routers do.
+# The UDP router has no rule because Traefik does not match UDP packets by rule.
+http:
+  routers:
+    api:
+      rule: PathPrefix(`/api`)
+      entryPoints: [websecure]
+      middlewares: [api-auth]
+      tls: {}
+    api-admin:
+      rule: HeaderRegexp(`X-User-Role`, `admin`)
+      service: api-admin
+      parentRefs: [api]
+    api-user:
+      rule: HeaderRegexp(`X-User-Role`, `user`)
+      service: api-user
+      parentRefs: [api]
+  middlewares:
+    api-auth:
+      forwardAuth:
+        address: http://auth:8080/auth
+        authResponseHeaders: [X-User-Role]
+  services:
+    api-admin:
+      loadBalancer:
+        servers:
+          - url: http://api-admin:8080
+    api-user:
+      loadBalancer:
+        servers:
+          - url: http://api-user:8080
+udp:
+  routers:
+    dns:
+      entryPoints: [dns]
+      service: dns
+  services:
+    dns:
+      loadBalancer:
+        servers:
+          - address: dns:53

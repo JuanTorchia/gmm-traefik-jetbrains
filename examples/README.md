@@ -7,6 +7,7 @@ These commented configurations are intentionally small enough to study and reali
 | Static entry points and security lint | [`static/traefik.yml`](static/traefik.yml) | Entry points, API settings, certificate resolvers, hover, completion, and an expected insecure-dashboard diagnostic. |
 | Kubernetes Gateway provider (3.8) | [YAML](gateway-provider/traefik.yml) · [TOML](gateway-provider/traefik.toml) | Conflicting options in YAML and a deprecated selector in TOML. |
 | File-provider routing | [`dynamic/routes.yml`](dynamic/routes.yml) | Routers, services, middleware references, outline, navigation, and expected reference diagnostics. |
+| Multi-layer and UDP routing | [`dynamic/layered-routes.yml`](dynamic/layered-routes.yml) | A parent router without a service, its child routers, and a UDP router without a rule. No diagnostics expected. |
 | Docker labels | [`compose/docker-compose.yml`](compose/docker-compose.yml) | List-form labels, segment completion, router rules, service ports, middleware options, and an expected unknown-option diagnostic. |
 | Traefik CRD | [`kubernetes/ingressroute.yml`](kubernetes/ingressroute.yml) | Multi-document `Middleware` and `IngressRoute` resources, with completion and validation of middleware fields. |
 | Gateway API | [`gateway-api/gateway.yml`](gateway-api/gateway.yml) | A TLS listener and the expected missing-certificate diagnostic. |
