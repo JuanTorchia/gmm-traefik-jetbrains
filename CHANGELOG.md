@@ -5,6 +5,7 @@
 - Bundle Traefik Config language server 0.4.9 plus its unreleased fixes below.
 - Stop claiming YAML that belongs to other tools. A file is dynamic configuration only when a Traefik section is a direct child of its root key (`http.routers`, `tcp.services`, `tls.options`, `tls.stores`...), so a Home Assistant `configuration.yaml` or a Nuclei template no longer gets unknown-key warnings. Quoted root keys and flow mappings are now recognized.
 - Resolve YAML aliases and merge keys. A router with `<<: *base` inherits the fields of its anchor instead of reporting `<<` as an unknown key and a missing service or rule.
+- Start the Marketplace description with what the plugin does, so the listing preview describes it. The open source link and star line now follow that paragraph.
 - Document the Monday stable-release limit, release-candidate quality evidence and current EAP status.
 
 ## [0.3.10] - 2026-12-20
