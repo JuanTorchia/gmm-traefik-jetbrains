@@ -10,6 +10,7 @@
 - Gateway API: a listener that terminates TLS with `tls.options` and no `certificateRefs` now gets the warning `gateway-tls-options-only` instead of the error `gateway-tls-certificate-required`. The Gateway API CRD accepts it, but Traefik 3.8 and NGINX Gateway Fabric 2.9 reject the listener at runtime.
 - Start the Marketplace description with what the plugin does, so the listing preview describes it. The open source link and star line now follow that paragraph.
 - Document the Monday stable-release limit, release-candidate quality evidence and current EAP status.
+- New plugin icon, part of the shared GMM icon set.
 
 ## [0.3.10] - 2026-12-20
 
