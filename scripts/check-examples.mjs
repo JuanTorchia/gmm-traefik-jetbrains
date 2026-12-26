@@ -21,6 +21,7 @@ const files = [
   'kubernetes/ingressroute.yml',
   'gateway-api/gateway.yml',
   'gateway-api/wildcard-routes.yml',
+  'gateway-api/tls-options-only.yml',
   'certificates/routes.yml',
   ...gatewayExpected211.keys(),
 ];
