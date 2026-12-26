@@ -20,6 +20,7 @@ const files = [
   'compose/docker-compose.yml',
   'kubernetes/ingressroute.yml',
   'gateway-api/gateway.yml',
+  'gateway-api/wildcard-routes.yml',
   'certificates/routes.yml',
   ...gatewayExpected211.keys(),
 ];

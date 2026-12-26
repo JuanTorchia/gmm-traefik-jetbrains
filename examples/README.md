@@ -11,6 +11,7 @@ These commented configurations are intentionally small enough to study and reali
 | Docker labels | [`compose/docker-compose.yml`](compose/docker-compose.yml) | List-form labels, segment completion, router rules, service ports, middleware options, and an expected unknown-option diagnostic. |
 | Traefik CRD | [`kubernetes/ingressroute.yml`](kubernetes/ingressroute.yml) | Multi-document `Middleware` and `IngressRoute` resources, with completion and validation of middleware fields. |
 | Gateway API | [`gateway-api/gateway.yml`](gateway-api/gateway.yml) | A TLS listener and the expected missing-certificate diagnostic. |
+| Gateway API wildcard hostnames | [`gateway-api/wildcard-routes.yml`](gateway-api/wildcard-routes.yml) | Routes with several labels under a `*.example.com` listener. No diagnostics expected. |
 | Certificate inspection | [`certificates/routes.yml`](certificates/routes.yml) | `certFile`/`keyFile` hover, an expected safe key-mismatch diagnostic, and CertView CodeLens using local demo material. |
 
 `# EXPECT:` comments are executable documentation. CI opens these files with the bundled language server used by the plugin and asserts the listed diagnostic codes.
