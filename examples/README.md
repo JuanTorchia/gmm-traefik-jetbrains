@@ -9,6 +9,7 @@ These commented configurations are intentionally small enough to study and reali
 | File-provider routing | [`dynamic/routes.yml`](dynamic/routes.yml) | Routers, services, middleware references, outline, navigation, and expected reference diagnostics. |
 | Multi-layer and UDP routing | [`dynamic/layered-routes.yml`](dynamic/layered-routes.yml) | A parent router without a service, its child routers, and a UDP router without a rule. No diagnostics expected. |
 | Docker labels | [`compose/docker-compose.yml`](compose/docker-compose.yml) | List-form labels, segment completion, router rules, service ports, middleware options, and an expected unknown-option diagnostic. |
+| Flags in a Compose `command` | [`compose/compose.flags.yml`](compose/compose.flags.yml) | A Traefik service without labels and an expected unknown-flag diagnostic. |
 | Traefik CRD | [`kubernetes/ingressroute.yml`](kubernetes/ingressroute.yml) | Multi-document `Middleware` and `IngressRoute` resources, with completion and validation of middleware fields. |
 | Gateway API | [`gateway-api/gateway.yml`](gateway-api/gateway.yml) | A TLS listener and the expected missing-certificate diagnostic. |
 | Gateway API wildcard hostnames | [`gateway-api/wildcard-routes.yml`](gateway-api/wildcard-routes.yml) | Routes with several labels under a `*.example.com` listener. No diagnostics expected. |
