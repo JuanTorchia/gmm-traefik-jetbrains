@@ -6,6 +6,8 @@ internal object TraefikDetection {
     private val composeName = Regex("^(?:(?:docker-)?compose[^/]*|(?:docker-)?stack(?:[._-][^/]*)?|[^/]+\\.(?:docker-)?stack)\\.ya?ml$", RegexOption.IGNORE_CASE)
     private val composeLabels = Regex("^\\s*labels\\s*:", RegexOption.MULTILINE)
     private val label = Regex("^\\s*(?:-\\s*)?[\"']?traefik\\.", setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE))
+    private val traefikImage = Regex("\\bimage[\"']?\\s*:.*traefik", RegexOption.IGNORE_CASE)
+    private val command = Regex("\\bcommand[\"']?\\s*:")
     private val kubernetesApiVersion = Regex("^\\s*apiVersion\\s*:", RegexOption.MULTILINE)
     private val crd = Regex("apiVersion:\\s*traefik\\.io/", RegexOption.IGNORE_CASE)
     private val crdKind = Regex("kind:\\s*(?:IngressRoute|Middleware|IngressRouteTCP|MiddlewareTCP|IngressRouteUDP)\\b", RegexOption.IGNORE_CASE)
@@ -38,7 +40,7 @@ internal object TraefikDetection {
     fun isTraefik(name: String, text: String): Boolean {
         val lower = name.lowercase()
         if (lower in staticNames) return true
-        if (composeName.matches(lower) && isComposeWithTraefikLabels(text)) return true
+        if (composeName.matches(lower) && isTraefikCompose(text)) return true
         if (crd.containsMatchIn(text) && crdKind.containsMatchIn(text)) return true
         if (yamlDocumentBoundary.split(text).any { gatewayApi.containsMatchIn(it) && gatewayKind.containsMatchIn(it) }) return true
         return dynamicToml.containsMatchIn(text) || isDynamicYaml(text)
@@ -64,6 +66,8 @@ internal object TraefikDetection {
         return false
     }
 
-    private fun isComposeWithTraefikLabels(text: String): Boolean =
-        !kubernetesApiVersion.containsMatchIn(text) && composeLabels.containsMatchIn(text) && label.containsMatchIn(text)
+    private fun isTraefikCompose(text: String): Boolean =
+        !kubernetesApiVersion.containsMatchIn(text) &&
+            ((composeLabels.containsMatchIn(text) && label.containsMatchIn(text)) ||
+                (traefikImage.containsMatchIn(text) && command.containsMatchIn(text)))
 }

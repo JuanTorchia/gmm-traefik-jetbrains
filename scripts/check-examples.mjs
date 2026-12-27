@@ -18,6 +18,7 @@ const files = [
   'dynamic/routes.yml',
   'dynamic/layered-routes.yml',
   'compose/docker-compose.yml',
+  'compose/compose.flags.yml',
   'kubernetes/ingressroute.yml',
   'gateway-api/gateway.yml',
   'gateway-api/wildcard-routes.yml',

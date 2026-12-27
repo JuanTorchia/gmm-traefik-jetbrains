@@ -59,6 +59,17 @@ class TraefikDetectionTest {
     }
 
     @Test
+    fun `recognizes Compose services that run Traefik with a command and no labels`() {
+        val compose = "services:\n  proxy:\n    image: traefik:v3.8\n    command:\n      - --providers.docker=true\n"
+        listOf("docker-compose.yml", "compose.yaml", "stack.yml").forEach { assertTrue(it, TraefikDetection.isTraefik(it, compose)) }
+        assertTrue(TraefikDetection.isTraefik("compose.yml", "services: { proxy: { \"image\": \"traefik\", \"command\": [\"--api\"] } }\n"))
+        assertFalse(TraefikDetection.isTraefik("config.yml", compose))
+        assertFalse(TraefikDetection.isTraefik("compose.yml", compose.replace("traefik:v3.8", "nginx")))
+        assertFalse(TraefikDetection.isTraefik("compose.yml", "services:\n  proxy:\n    image: traefik:v3.8\n"))
+        assertFalse(TraefikDetection.isTraefik("stack.yml", "apiVersion: apps/v1\nkind: Deployment\nspec:\n  image: traefik:v3.8\n  command: [traefik]\n"))
+    }
+
+    @Test
     fun `recognizes only relevant Traefik content`() {
         assertTrue(TraefikDetection.isTraefik("traefik.yml", "api:\n  dashboard: true\n"))
         assertTrue(TraefikDetection.isTraefik("docker-compose.yml", "labels:\n  - TRAEFIK.HTTP.ROUTERS.app.rule=Host(`example.com`)\n"))
