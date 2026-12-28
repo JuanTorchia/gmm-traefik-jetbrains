@@ -22,8 +22,8 @@
       <li>Every Traefik 3.8 HTTP and TCP middleware option, generated from the official middleware reference.</li>
       <li>Gateway API v1/v1beta1 completion and official-CRD hover, with workspace diagnostics for Gateways,
           listeners, routes, Services, ReferenceGrants, filters and TLS certificates.</li>
-      <li>Unknown and wrong-version keys, router rule syntax with v2/v3 matcher differences, routers without rule or
-          service, duplicate routers, and undefined services, middlewares, entryPoints and certificate resolvers
+      <li>Unknown and wrong-version keys, router rules that Traefik rejects, with a quick fix from single quotes
+          to backticks, routers without rule or service, duplicate routers, and undefined services, middlewares, entryPoints and certificate resolvers
           across the project.</li>
       <li>Conservative security lint (dashboard/API on the insecure entryPoint, dashboard without authentication,
           HTTP without HTTPS redirect) and TLS lint (TLS 1.0/1.1, weak ciphers, <code>insecureSkipVerify</code>).</li>
