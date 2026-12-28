@@ -17,6 +17,7 @@ const files = [
   'static/traefik.yml',
   'dynamic/routes.yml',
   'dynamic/layered-routes.yml',
+  'dynamic/rules.yml',
   'compose/docker-compose.yml',
   'compose/compose.flags.yml',
   'kubernetes/ingressroute.yml',
@@ -137,6 +138,22 @@ async function checkDiagnostics(relative, wanted) {
   console.log(`Checked ${relative} (${version}): ${actual.length ? actual.join(', ') : 'no diagnostics'}`);
 }
 
+async function checkQuoteFix() {
+  const uri = pathToFileURL(path.join(examples, 'dynamic/quote-fix.yml')).href;
+  const text = "http:\n  routers:\n    app:\n      rule: Host('example.com')\n      service: app@docker\n";
+  notify('textDocument/didOpen', { textDocument: { uri, languageId: 'yaml', version: 1, text } });
+  const [diagnostic] = await waitForDiagnostics(uri);
+  const [action] = await request('textDocument/codeAction', { textDocument: { uri }, range: diagnostic.range, context: { diagnostics: [diagnostic] } });
+  const lines = text.split('\n');
+  for (const { range, newText } of action.edit.changes[uri].toReversed()) {
+    const line = lines[range.start.line];
+    lines[range.start.line] = line.slice(0, range.start.character) + newText + line.slice(range.end.character);
+  }
+  if (lines[3] !== '      rule: Host(`example.com`)') throw new Error(`Unexpected quick fix result: ${lines[3]}`);
+  notify('textDocument/didClose', { textDocument: { uri } });
+  console.log('Checked the quick fix for single quotes in a rule');
+}
+
 try {
   const rootUri = pathToFileURL(`${examples}${path.sep}`).href;
   await request('initialize', {
@@ -159,6 +176,8 @@ try {
       diagnostics.delete(uri);
     }
   }
+
+  await checkQuoteFix();
 
   // Drain the open notifications before switching both provider examples to 2.11.
   const lastUri = pathToFileURL(path.join(examples, files.at(-1))).href;

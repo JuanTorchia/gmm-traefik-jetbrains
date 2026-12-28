@@ -8,6 +8,7 @@ These commented configurations are intentionally small enough to study and reali
 | Kubernetes Gateway provider (3.8) | [YAML](gateway-provider/traefik.yml) · [TOML](gateway-provider/traefik.toml) | Conflicting options in YAML and a deprecated selector in TOML. |
 | File-provider routing | [`dynamic/routes.yml`](dynamic/routes.yml) | Routers, services, middleware references, outline, navigation, and expected reference diagnostics. |
 | Multi-layer and UDP routing | [`dynamic/layered-routes.yml`](dynamic/layered-routes.yml) | A parent router without a service, its child routers, and a UDP router without a rule. No diagnostics expected. |
+| Router rule syntax | [`dynamic/rules.yml`](dynamic/rules.yml) | Rules that Traefik rejects, with a quick fix for single quotes, and a rule that is valid in v2 only. |
 | Docker labels | [`compose/docker-compose.yml`](compose/docker-compose.yml) | List-form labels, segment completion, router rules, service ports, middleware options, and an expected unknown-option diagnostic. |
 | Flags in a Compose `command` | [`compose/compose.flags.yml`](compose/compose.flags.yml) | A Traefik service without labels and an expected unknown-flag diagnostic. |
 | Traefik CRD | [`kubernetes/ingressroute.yml`](kubernetes/ingressroute.yml) | Multi-document `Middleware` and `IngressRoute` resources, with completion and validation of middleware fields. |

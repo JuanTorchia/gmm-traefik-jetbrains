@@ -50,6 +50,7 @@ Requires a JetBrains IDE based on **build 261.26222 or newer** (2026.1.4+) and N
 | Static diagnostics, hover and completion | [`examples/static/traefik.yml`](examples/static/traefik.yml) | Detects the intentionally exposed dashboard and explains official keys. |
 | Kubernetes Gateway provider | [YAML](examples/gateway-provider/traefik.yml) · [TOML](examples/gateway-provider/traefik.toml) | Traefik 3.8 flags conflicting `gatewayClass` and `labelSelector` values and warns about legacy selectors. |
 | Dynamic routers, references, structure and navigation | [`examples/dynamic/routes.yml`](examples/dynamic/routes.yml) | Lists router/service symbols and reports two unresolved references. |
+| Router rule syntax | [`examples/dynamic/rules.yml`](examples/dynamic/rules.yml) | Flags rules that Traefik rejects and replaces single quotes with backticks. |
 | Docker/Compose/Swarm labels | [`examples/compose/docker-compose.yml`](examples/compose/docker-compose.yml) | Completes and validates each `traefik.*` label segment, including middleware options. |
 | Traefik flags in a Compose `command` | [`examples/compose/compose.flags.yml`](examples/compose/compose.flags.yml) | Flags a misspelled certificate resolver option in a file without labels. |
 | Traefik Kubernetes CRDs | [`examples/kubernetes/ingressroute.yml`](examples/kubernetes/ingressroute.yml) | Completes and validates `Middleware` fields in multi-document manifests. |
@@ -70,8 +71,8 @@ See the [examples guide](examples/README.md). CI sends every file to the bundled
 - Kubernetes Gateway API v1/v1beta1 completion, official-CRD hover and workspace validation for Gateways,
   listeners, HTTP/gRPC/TLS routes, Services, ReferenceGrants, filters and TLS certificates.
 - Every Traefik 3.8 HTTP and TCP middleware option, generated from the official middleware reference pages.
-- Unknown and wrong-version keys (including middleware typos such as `basicAuth.userz`), router rule syntax with v2/v3 matcher differences, routers without rule or
-  service, duplicate routers, and undefined services, middlewares, entryPoints and certificate resolvers.
+- Unknown and wrong-version keys (including middleware typos such as `basicAuth.userz`), router rules that Traefik rejects (with v2/v3
+  differences and a quick fix from single quotes to backticks), routers without rule or service, duplicate routers, and undefined services, middlewares, entryPoints and certificate resolvers.
 - Conservative dashboard/API, authentication, redirect and TLS lint.
 - File-certificate expiry/key-pair insights and optional CertView CodeLens
   ([CertView X.509](https://plugins.jetbrains.com/plugin/30727-x-509-certificate-viewer)).
