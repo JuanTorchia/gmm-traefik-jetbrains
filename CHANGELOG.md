@@ -2,17 +2,26 @@
 
 ## Next release
 
-- Bundle Traefik Config language server 0.4.9 plus its unreleased fixes below.
+## [0.4.0] - 2026-12-28
+
+Bundles Traefik Config language server 0.5.0.
+
+### Added
+
+- Validate the static options given as flags in the `command` of a Compose or Swarm service that runs Traefik, also in files without Traefik labels. Unknown flags such as `--certificatesresolvers.le.acme.tlschalenge`, which stop Traefik from starting, get a warning, and so do flags that the major version of the image does not have, such as `--providers.docker.swarmMode` with `traefik:v3.8`. The image tag selects the catalog.
+
+### Changed
+
+- Gateway API: a listener that terminates TLS with `tls.options` and no `certificateRefs` now gets the warning `gateway-tls-options-only` instead of the error `gateway-tls-certificate-required`. The Gateway API CRD accepts it, but Traefik 3.8 and NGINX Gateway Fabric 2.9 reject the listener at runtime.
+- New plugin icon, part of the shared GMM icon set.
+
+### Fixed
+
 - Stop claiming YAML that belongs to other tools. A file is dynamic configuration only when a Traefik section is a direct child of its root key (`http.routers`, `tcp.services`, `tls.options`, `tls.stores`...), so a Home Assistant `configuration.yaml` or a Nuclei template no longer gets unknown-key warnings. Quoted root keys and flow mappings are now recognized.
 - Resolve YAML aliases and merge keys. A router with `<<: *base` inherits the fields of its anchor instead of reporting `<<` as an unknown key and a missing service or rule.
 - Stop reporting a missing rule on UDP routers, which have none in Traefik, and a missing service on parent routers in Traefik 3 multi-layer routing. Leaf and standalone routers without a service are still reported.
 - Gateway API: stop reporting `gateway-hostname-not-covered` when a wildcard hostname matches more than one label, such as a `*.example.com` listener and a route for `foo.test.example.com`.
-- Gateway API: a listener that terminates TLS with `tls.options` and no `certificateRefs` now gets the warning `gateway-tls-options-only` instead of the error `gateway-tls-certificate-required`. The Gateway API CRD accepts it, but Traefik 3.8 and NGINX Gateway Fabric 2.9 reject the listener at runtime.
-- Validate the static options given as flags in the `command` of a Compose or Swarm service that runs Traefik, also in files without Traefik labels. Unknown flags such as `--certificatesresolvers.le.acme.tlschalenge`, which stop Traefik from starting, get a warning, and so do flags that the major version of the image does not have, such as `--providers.docker.swarmMode` with `traefik:v3.8`. The image tag selects the catalog.
 - Accept `name` and `namespace` in `providers.kubernetesGateway.gateways` in static configuration instead of reporting them as unknown keys.
-- Start the Marketplace description with what the plugin does, so the listing preview describes it. The open source link and star line now follow that paragraph.
-- Document the Monday stable-release limit, release-candidate quality evidence and current EAP status.
-- New plugin icon, part of the shared GMM icon set.
 
 ## [0.3.10] - 2026-12-20
 
