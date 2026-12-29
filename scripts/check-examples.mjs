@@ -20,6 +20,7 @@ const files = [
   'dynamic/rules.yml',
   'compose/docker-compose.yml',
   'compose/compose.flags.yml',
+  'compose/compose.security.yml',
   'kubernetes/ingressroute.yml',
   'gateway-api/gateway.yml',
   'gateway-api/wildcard-routes.yml',
@@ -138,9 +139,8 @@ async function checkDiagnostics(relative, wanted) {
   console.log(`Checked ${relative} (${version}): ${actual.length ? actual.join(', ') : 'no diagnostics'}`);
 }
 
-async function checkQuoteFix() {
-  const uri = pathToFileURL(path.join(examples, 'dynamic/quote-fix.yml')).href;
-  const text = "http:\n  routers:\n    app:\n      rule: Host('example.com')\n      service: app@docker\n";
+async function checkQuickFix(relative, text, lineNumber, wanted) {
+  const uri = pathToFileURL(path.join(examples, relative)).href;
   notify('textDocument/didOpen', { textDocument: { uri, languageId: 'yaml', version: 1, text } });
   const [diagnostic] = await waitForDiagnostics(uri);
   const [action] = await request('textDocument/codeAction', { textDocument: { uri }, range: diagnostic.range, context: { diagnostics: [diagnostic] } });
@@ -149,9 +149,9 @@ async function checkQuoteFix() {
     const line = lines[range.start.line];
     lines[range.start.line] = line.slice(0, range.start.character) + newText + line.slice(range.end.character);
   }
-  if (lines[3] !== '      rule: Host(`example.com`)') throw new Error(`Unexpected quick fix result: ${lines[3]}`);
+  if (lines[lineNumber] !== wanted) throw new Error(`Unexpected quick fix result: ${lines[lineNumber]}`);
   notify('textDocument/didClose', { textDocument: { uri } });
-  console.log('Checked the quick fix for single quotes in a rule');
+  console.log(`Checked the quick fix in ${relative}`);
 }
 
 try {
@@ -177,7 +177,13 @@ try {
     }
   }
 
-  await checkQuoteFix();
+  await checkQuickFix('dynamic/quote-fix.yml',
+    "http:\n  routers:\n    app:\n      rule: Host('example.com')\n      service: app@docker\n",
+    3, '      rule: Host(`example.com`)');
+  const users = '      - traefik.http.middlewares.login.basicauth.users=demo:';
+  await checkQuickFix('compose/compose.hash-fix.yml',
+    `services:\n  app:\n    labels:\n${users}$apr1$H6uskkkW$IgXLP6ewTrSuBkTrqE8wj/\n`,
+    3, `${users}$$apr1$$H6uskkkW$$IgXLP6ewTrSuBkTrqE8wj/`);
 
   // Drain the open notifications before switching both provider examples to 2.11.
   const lastUri = pathToFileURL(path.join(examples, files.at(-1))).href;
