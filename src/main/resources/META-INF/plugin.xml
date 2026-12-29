@@ -16,7 +16,10 @@
       <li>Static <code>traefik.yml</code>, <code>traefik.yaml</code> and <code>traefik.toml</code>, and dynamic
           file-provider YAML and TOML: HTTP, TCP and UDP routers, services, middlewares and TLS.</li>
       <li>Case-insensitive <code>traefik.*</code> Docker, Compose and Swarm labels, in list and map syntax.</li>
-      <li>Traefik flags in the <code>command</code> of Compose and Swarm services, with or without labels.</li>
+      <li>Traefik flags in the <code>command</code> of Compose and Swarm services, with or without labels. They feed the
+          security and TLS lint and the entryPoint and certificate resolver references of routers.</li>
+      <li>Warning and quick fix for <code>basicAuth</code> password hashes in Compose labels with an unescaped
+          <code>$</code>.</li>
       <li>Focused <code>IngressRoute</code>, <code>Middleware</code>, TCP and UDP CRD validation and structure, with
           completion and hover for <code>Middleware</code> and <code>MiddlewareTCP</code> fields.</li>
       <li>Every Traefik 3.8 HTTP and TCP middleware option, generated from the official middleware reference.</li>

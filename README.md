@@ -53,6 +53,7 @@ Requires a JetBrains IDE based on **build 261.26222 or newer** (2026.1.4+) and N
 | Router rule syntax | [`examples/dynamic/rules.yml`](examples/dynamic/rules.yml) | Flags rules that Traefik rejects and replaces single quotes with backticks. |
 | Docker/Compose/Swarm labels | [`examples/compose/docker-compose.yml`](examples/compose/docker-compose.yml) | Completes and validates each `traefik.*` label segment, including middleware options. |
 | Traefik flags in a Compose `command` | [`examples/compose/compose.flags.yml`](examples/compose/compose.flags.yml) | Flags a misspelled certificate resolver option in a file without labels. |
+| Security and references in a Compose `command` | [`examples/compose/compose.security.yml`](examples/compose/compose.security.yml) | Flags an open API, undefined entryPoint and resolver names, and a password hash whose `$` Compose would replace. |
 | Traefik Kubernetes CRDs | [`examples/kubernetes/ingressroute.yml`](examples/kubernetes/ingressroute.yml) | Completes and validates `Middleware` fields in multi-document manifests. |
 | Kubernetes Gateway API | [`examples/gateway-api/gateway.yml`](examples/gateway-api/gateway.yml) | Provides schema completion and flags the missing TLS certificate reference. |
 | Certificate checks and CertView | [`examples/certificates/routes.yml`](examples/certificates/routes.yml) | Shows certificate metadata, safe key-mismatch diagnostics and CertView CodeLens. |
@@ -65,7 +66,9 @@ See the [examples guide](examples/README.md). CI sends every file to the bundled
   UDP routers, services, middlewares and TLS.
 - Case-insensitive Docker, Compose and Swarm `traefik.*` labels, in list and map syntax.
 - Static options given as flags in the `command` of a Compose or Swarm service that runs the `traefik` image, with or
-  without labels. The image tag selects the 2.11 or 3.8 catalog.
+  without labels. The image tag selects the 2.11 or 3.8 catalog. These options feed the security and TLS lint, and define
+  the entryPoints and certificate resolvers that routers can use.
+- `basicAuth` password hashes in Compose labels with a `$` that Compose would read as a variable, with a quick fix.
 - Traefik Kubernetes CRDs, with completion, hover and validation of `Middleware` and `MiddlewareTCP` fields from
   the official CRD schemas.
 - Kubernetes Gateway API v1/v1beta1 completion, official-CRD hover and workspace validation for Gateways,
