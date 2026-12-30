@@ -22,6 +22,7 @@ const files = [
   'compose/compose.flags.yml',
   'compose/compose.security.yml',
   'kubernetes/ingressroute.yml',
+  'kubernetes/ingressroute-errors.yml',
   'gateway-api/gateway.yml',
   'gateway-api/wildcard-routes.yml',
   'gateway-api/tls-options-only.yml',

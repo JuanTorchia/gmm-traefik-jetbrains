@@ -6,6 +6,9 @@
 - Validate router rules with the grammar Traefik uses, in labels, YAML and TOML. `Host('a.com')`, `Host(a.com)`, matchers without an operator, a single `&` and v1 `Host:a.com` now get an error, and ``Host(`a.com`, `b.com`)`` gets a warning in v3. A quick fix replaces single quotes with backticks. Rules are accepted as v2 when `ruleSyntax`, `core.defaultRuleSyntax` or a Traefik 2 image in the Compose file selects it.
 - Apply the security and TLS lint to the flags in the `command` of a Compose service that runs Traefik (`--api.insecure=true`, `insecureSkipVerify`, an HTTP entryPoint without an HTTPS redirect), and check the `entrypoints` and `tls.certresolver` of routers against the names those flags define.
 - Warn about a `basicAuth` password hash in Compose labels whose `$` is not doubled, with a quick fix. Compose replaces parts of the hash with empty variables and Traefik answers 401. Variables such as `${USERS}` are accepted.
+- Validate the `match` of each route in `IngressRoute` and `IngressRouteTCP` with the same rule checks and quick fix. Kubernetes accepts a rule such as ``Host(`a.com`) && PathPrefx(`/api`)``, but Traefik disables the router and answers 404. The `syntax` of the route selects v2 or v3.
+- Warn about unknown fields in `IngressRoute`, `IngressRouteTCP` and `IngressRouteUDP`, from the official CRD schemas. Kubernetes rejects `entrypoints`, `middleware` and `tls.certresolver`; the warning gives the right capital letters when only those differ.
+- Report an unknown field in a Traefik CRD once, not again for each field below it, and skip resources of other API groups in the same file.
 - Stop reporting flags when the service mounts a static configuration file such as `/etc/traefik/traefik.yml`, because Traefik then ignores them.
 
 ## [0.4.0] - 2026-12-28
