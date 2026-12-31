@@ -9,6 +9,7 @@
 - Validate the `match` of each route in `IngressRoute` and `IngressRouteTCP` with the same rule checks and quick fix. Kubernetes accepts a rule such as ``Host(`a.com`) && PathPrefx(`/api`)``, but Traefik disables the router and answers 404. The `syntax` of the route selects v2 or v3.
 - Warn about unknown fields in `IngressRoute`, `IngressRouteTCP` and `IngressRouteUDP`, from the official CRD schemas. Kubernetes rejects `entrypoints`, `middleware` and `tls.certresolver`; the warning gives the right capital letters when only those differ.
 - Report an unknown field in a Traefik CRD once, not again for each field below it, and skip resources of other API groups in the same file.
+- Stop reporting the dynamic sections (`http`, `tcp`, `udp` and `tls`) of a static file as unknown when `providers.file.filename` points to that same file, as in the cookiecutter-django template, and give them the checks, completion and hover of dynamic configuration. Without that reference Traefik ignores them and the warning stays.
 - Stop reporting flags when the service mounts a static configuration file such as `/etc/traefik/traefik.yml`, because Traefik then ignores them.
 
 ## [0.4.0] - 2026-12-28

@@ -6,6 +6,7 @@ These commented configurations are intentionally small enough to study and reali
 | --- | --- | --- |
 | Static entry points and security lint | [`static/traefik.yml`](static/traefik.yml) | Entry points, API settings, certificate resolvers, hover, completion, and an expected insecure-dashboard diagnostic. |
 | Kubernetes Gateway provider (3.8) | [YAML](gateway-provider/traefik.yml) · [TOML](gateway-provider/traefik.toml) | Conflicting options in YAML and a deprecated selector in TOML. |
+| Static and dynamic configuration in one file | [`single-file/traefik.yml`](single-file/traefik.yml) | Routers and services in a static file that `providers.file.filename` points to. No diagnostics expected. |
 | File-provider routing | [`dynamic/routes.yml`](dynamic/routes.yml) | Routers, services, middleware references, outline, navigation, and expected reference diagnostics. |
 | Multi-layer and UDP routing | [`dynamic/layered-routes.yml`](dynamic/layered-routes.yml) | A parent router without a service, its child routers, and a UDP router without a rule. No diagnostics expected. |
 | Router rule syntax | [`dynamic/rules.yml`](dynamic/rules.yml) | Rules that Traefik rejects, with a quick fix for single quotes, and a rule that is valid in v2 only. |
