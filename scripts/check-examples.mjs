@@ -15,6 +15,7 @@ const gatewayExpected211 = new Map([
 let version = '3.8';
 const files = [
   'static/traefik.yml',
+  'single-file/traefik.yml',
   'dynamic/routes.yml',
   'dynamic/layered-routes.yml',
   'dynamic/rules.yml',

@@ -1,0 +1,22 @@
+# Static and dynamic configuration in one file: the file provider reads the file again and loads the routers.
+# Point filename to another file and every key below http is reported, because Traefik ignores it here.
+entryPoints:
+  websecure:
+    address: ":443"
+
+providers:
+  file:
+    filename: /etc/traefik/traefik.yml
+
+http:
+  routers:
+    shop:
+      rule: Host(`shop.example.com`)
+      entryPoints: [websecure]
+      service: shop
+      tls: {}
+  services:
+    shop:
+      loadBalancer:
+        servers:
+          - url: http://shop:8080
