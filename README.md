@@ -53,6 +53,7 @@ Requires a JetBrains IDE based on **build 261.26222 or newer** (2026.1.4+) and N
 | Dynamic routers, references, structure and navigation | [`examples/dynamic/routes.yml`](examples/dynamic/routes.yml) | Lists router/service symbols and reports two unresolved references. |
 | Router rule syntax | [`examples/dynamic/rules.yml`](examples/dynamic/rules.yml) | Flags rules that Traefik rejects and replaces single quotes with backticks. |
 | Docker/Compose/Swarm labels | [`examples/compose/docker-compose.yml`](examples/compose/docker-compose.yml) | Completes and validates each `traefik.*` label segment, including middleware options. |
+| Routers shared by Compose services | [`examples/compose/compose.blue-green.yml`](examples/compose/compose.blue-green.yml) | Accepts a router that two services define with the same labels, and flags one whose labels differ. |
 | Traefik flags in a Compose `command` | [`examples/compose/compose.flags.yml`](examples/compose/compose.flags.yml) | Flags a misspelled certificate resolver option in a file without labels. |
 | Security and references in a Compose `command` | [`examples/compose/compose.security.yml`](examples/compose/compose.security.yml) | Flags an open API, undefined entryPoint and resolver names, and a password hash whose `$` Compose would replace. |
 | Traefik Kubernetes CRDs | [`examples/kubernetes/ingressroute.yml`](examples/kubernetes/ingressroute.yml) | Completes `Middleware` fields and validates them and those of `IngressRoute` in multi-document manifests. |
@@ -66,7 +67,8 @@ See the [examples guide](examples/README.md). CI sends every file to the bundled
 
 - Static `traefik.yml`, `traefik.yaml` and `traefik.toml`, and dynamic file-provider YAML and TOML: HTTP, TCP and
   UDP routers, services, middlewares and TLS.
-- Case-insensitive Docker, Compose and Swarm `traefik.*` labels, in list and map syntax.
+- Case-insensitive Docker, Compose and Swarm `traefik.*` labels, in list and map syntax. Custom labels such as
+  `traefik.constraint-label`, which Traefik ignores, are accepted; misspelled ones such as `traefik.htpp` get a warning.
 - Static options given as flags in the `command` of a Compose or Swarm service that runs the `traefik` image, with or
   without labels. The image tag selects the 2.11 or 3.8 catalog. These options feed the security and TLS lint, and define
   the entryPoints and certificate resolvers that routers can use.
@@ -77,7 +79,7 @@ See the [examples guide](examples/README.md). CI sends every file to the bundled
   listeners, HTTP/gRPC/TLS routes, Services, ReferenceGrants, filters and TLS certificates.
 - Every Traefik 3.8 HTTP and TCP middleware option, generated from the official middleware reference pages.
 - Unknown and wrong-version keys (including middleware typos such as `basicAuth.userz`), router rules that Traefik rejects (with v2/v3
-  differences and a quick fix from single quotes to backticks), routers without rule or service, duplicate routers, and undefined services, middlewares, entryPoints and certificate resolvers.
+  differences and a quick fix from single quotes to backticks), routers without rule or service, duplicate routers (Compose services may share one if its configuration is the same), and undefined services, middlewares, entryPoints and certificate resolvers.
 - Conservative dashboard/API, authentication, redirect and TLS lint.
 - File-certificate expiry/key-pair insights and optional CertView CodeLens
   ([CertView X.509](https://plugins.jetbrains.com/plugin/30727-x-509-certificate-viewer)).

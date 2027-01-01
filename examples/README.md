@@ -11,6 +11,7 @@ These commented configurations are intentionally small enough to study and reali
 | Multi-layer and UDP routing | [`dynamic/layered-routes.yml`](dynamic/layered-routes.yml) | A parent router without a service, its child routers, and a UDP router without a rule. No diagnostics expected. |
 | Router rule syntax | [`dynamic/rules.yml`](dynamic/rules.yml) | Rules that Traefik rejects, with a quick fix for single quotes, and a rule that is valid in v2 only. |
 | Docker labels | [`compose/docker-compose.yml`](compose/docker-compose.yml) | List-form labels, segment completion, router rules, service ports, middleware options, and an expected unknown-option diagnostic. |
+| Router shared by Compose services | [`compose/compose.blue-green.yml`](compose/compose.blue-green.yml) | A router that two services define with the same labels, which Traefik merges, one whose labels differ, which Traefik drops, and a custom label. |
 | Flags in a Compose `command` | [`compose/compose.flags.yml`](compose/compose.flags.yml) | A Traefik service without labels and an expected unknown-flag diagnostic. |
 | Security in a Compose `command` | [`compose/compose.security.yml`](compose/compose.security.yml) | Insecure flags, router names that no flag defines, and a password hash with a quick fix for its `$`. |
 | Traefik CRD | [`kubernetes/ingressroute.yml`](kubernetes/ingressroute.yml) | Multi-document `Middleware` and `IngressRoute` resources, with validation of their fields and completion of the middleware ones. |
