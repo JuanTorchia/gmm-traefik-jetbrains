@@ -20,6 +20,7 @@ const files = [
   'dynamic/layered-routes.yml',
   'dynamic/rules.yml',
   'compose/docker-compose.yml',
+  'compose/compose.blue-green.yml',
   'compose/compose.flags.yml',
   'compose/compose.security.yml',
   'kubernetes/ingressroute.yml',

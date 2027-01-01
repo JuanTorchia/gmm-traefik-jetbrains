@@ -11,6 +11,8 @@
 - Report an unknown field in a Traefik CRD once, not again for each field below it, and skip resources of other API groups in the same file.
 - Stop reporting the dynamic sections (`http`, `tcp`, `udp` and `tls`) of a static file as unknown when `providers.file.filename` points to that same file, as in the cookiecutter-django template, and give them the checks, completion and hover of dynamic configuration. Without that reference Traefik ignores them and the warning stays.
 - Stop reporting flags when the service mounts a static configuration file such as `/etc/traefik/traefik.yml`, because Traefik then ignores them.
+- Stop reporting a router as defined more than once when several Compose services define it with the same configuration, as in blue/green deployments: Traefik merges it. The error stays when the router, or the service or middlewares it uses, differ, and when no label names its service, because then Traefik drops the router or disables it.
+- Stop reporting custom labels outside `traefik.http`, `tcp`, `udp` and `tls`, such as `traefik.constraint-label`, and `traefik.docker.lbswarm` as unknown. Misspelled labels (`traefik.htpp`, `traefik.enabled`), options in the wrong place (`traefik.routers`, `traefik.network`) and v1 labels (`traefik.frontend.rule`) still get a warning.
 
 ## [0.4.0] - 2026-12-28
 
